@@ -1,49 +1,47 @@
 # Matriks Pekerjaan Kelompok (Lampiran C)
 
-- **Tanggal Pembaruan:** [dd/mm/yyyy]
-- **Verifikator (Koordinator):** [Nama / Stambuk]
+- **Tanggal Pembaruan:** 24/12/2026
+- **Verifikator (Koordinator):** Aidil Luthfi (`13020240291` / A1)
 
 **Definisi Status:**
-- `Selesai` = target keluaran tercapai dan ada bukti yang dapat diperiksa (nomor gambar, tautan file, commit, atau hasil uji).
+- `Selesai` = target keluaran tercapai dan ada bukti yang dapat diperiksa (file, gambar, commit, atau hasil uji).
 - `Tunda` = belum tuntas, masih dapat dilanjutkan (wajib isi alasan, tindak lanjut, dan target baru).
-- `Gagal` = target tidak tercapai pada batas waktu atau tidak dapat diteruskan (wajib isi alasan dan tindak lanjut).
+- `Gagal` = target tidak tercapai pada batas waktu atau tidak dapat diteruskan.
 
 | ID | Item / Topik | PIC | Status | Bukti / Keluaran | Alasan / Tindak Lanjut |
 |----|--------------|-----|--------|------------------|------------------------|
-| T01 | Konteks dan stakeholder | [A1–A6] | Tunda | - | - |
-| T02 | Bukti observasi / wawancara | [A1–A6] | Tunda | - | - |
-| T03 | Kebutuhan fungsional | [A1–A6] | Tunda | - | - |
-| T04 | Skenario atribut kualitas | [A1–A6] | Tunda | - | - |
-| T05 | Utility tree dan prioritas | [A1–A6] | Tunda | - | - |
-| T06 | Kendala, concern, driver | [A1–A6] | Tunda | - | - |
-| T07 | Iterasi ADD 1 | [A1–A6] | Tunda | - | - |
-| T08 | Iterasi ADD 2 | [A1–A6] | Tunda | - | - |
-| T09 | Iterasi ADD 3 | [A1–A6] | Tunda | - | - |
-| T10 | Diagram konteks | [A1–A6] | Tunda | - | - |
-| T11 | Use case diagram | [A1–A6] | Tunda | - | - |
-| T12 | Class diagram | [A1–A6] | Tunda | - | - |
-| T13 | Sequence diagram | [A1–A6] | Tunda | - | - |
-| T14 | Activity diagram | [A1–A6] | Tunda | - | - |
-| T15 | State machine diagram | [A1–A6] | Tunda | - | - |
-| T16 | Component diagram | [A1–A6] | Tunda | - | - |
-| T17 | Package diagram | [A1–A6] | Tunda | - | - |
-| T18 | Deployment diagram | [A1–A6] | Tunda | - | - |
-| T19 | Blueprint arsitektur | [A1–A6] | Tunda | - | - |
-| T20 | Gaya arsitektur terpilih | [A1–A6] | Tunda | - | - |
-| T21 | Pola arsitektur terpilih | [A1–A6] | Tunda | - | - |
-| T22 | Pola desain 1: [nama] | [A1–A6] | Tunda | - | - |
-| T23 | Pola desain 2: [nama] | [A1–A6] | Tunda | - | - |
-| T24 | Pola desain 3: [nama] | [A1–A6] | Tunda | - | - |
-| T25 | 4+1 view dan pemetaan cloud | [A1–A6] | Tunda | - | - |
-| T26 | Evaluasi ATAM dan ADR | [A1–A6] | Tunda | - | - |
-| T27 | Matriks pelacakan driver | [A1–A6] | Tunda | - | - |
-| T28 | Pengujian aktual skenario QA | [A1–A6] | Tunda | - | - |
-| T29 | Repository dan bukti kontribusi | [A1–A6] | Tunda | - | - |
-| T30 | Kesimpulan, referensi, finalisasi | [A1–A6] | Tunda | - | - |
-
-*(Tambahkan baris `T31`, dst. bila ada item baru, misalnya Iterasi ADD 4. Pisahkan tugas gabungan jika penanggung jawab, bukti, atau statusnya berbeda.)*
+| T01 | Konteks dan stakeholder | A1 | Selesai | `README.md` | Identitas kelompok, 4 komponen inti, dan konvensi ID sudah ditetapkan |
+| T02 | Bukti observasi / wawancara | A1 | Tunda | - | Unggah gambar asli Bukti 1 (Portal Tagihan UMI) & Bukti 2 (Struk Lintas Bank) yang disensor ke `bukti/data-observasi/` |
+| T03 | Kebutuhan fungsional (`UC-01`–`UC-04`) | A3 | Tunda | - | Isi `add-iterations/01-driver-arsitektur.md` bagian 2.1 |
+| T04 | Skenario atribut kualitas (`QA-01`–`QA-03`) | A3 | Tunda | - | Isi `add-iterations/01-driver-arsitektur.md` bagian 2.2 (6 elemen) |
+| T05 | Utility tree dan prioritas | A3 | Tunda | - | Isi tabel prioritas & buat gambar utility tree |
+| T06 | Kendala, concern, driver (`CON`, `CRN`) | A1 | Tunda | - | Isi `add-iterations/01-driver-arsitektur.md` bagian 2.3–2.5 |
+| T07 | Iterasi ADD 1 (`QA-01`, `CON-02`) | A2 | Tunda | - | Lengkapi `add-iterations/iterasi-1.md` Langkah 2–7 |
+| T08 | Iterasi ADD 2 (`QA-02`, `CON-01`) | A2 | Tunda | - | Lengkapi `add-iterations/iterasi-2.md` Langkah 2–7 |
+| T09 | Iterasi ADD 3 (`QA-03`, `CRN-01`, `CRN-02`) | A5 | Tunda | - | Lengkapi `add-iterations/iterasi-3.md` Langkah 2–7 |
+| T10 | Diagram konteks | A4 | Tunda | - | Buat sumber `.puml`/`.drawio` dan ekspor `.svg`/`.png` (beri legenda) |
+| T11 | Use case diagram | A4 | Tunda | - | Buat sesuai `UC-01`–`UC-04` & notasi UML 2.5.1 |
+| T12 | Class diagram | A4 | Tunda | - | Pastikan nama kelas/operasi konsisten dengan Sequence |
+| T13 | Sequence diagram | A4 | Tunda | - | Buat alur transaksi QRIS bebas biaya |
+| T14 | Activity diagram | A4 | Tunda | - | Tambahkan swimlane Mahasiswa, Sistem UMI, & Bank/QRIS |
+| T15 | State machine diagram | A4 | Tunda | - | Buat siklus status tagihan/pembayaran hingga KRS terbuka |
+| T16 | Component diagram | A4 | Tunda | - | Tampilkan 4 komponen inti + provided/required interface |
+| T17 | Package diagram | A4 | Tunda | - | Pisahkan paket dari node deployment |
+| T18 | Deployment diagram | A4 | Tunda | - | Tambahkan node server, Message Broker, DB, & protokol |
+| T19 | Blueprint arsitektur | A4 | Tunda | - | Gambarkan menyeluruh + legenda (non-UML baku) |
+| T20 | Gaya arsitektur terpilih | A5 | Tunda | - | Buat diagram gaya terpisah dari blueprint & deployment |
+| T21 | Pola arsitektur terpilih | A5 | Tunda | - | Buat diagram Microkernel/Adapter & Event-Driven terpisah |
+| T22 | Pola desain 1: Adapter Pattern | A5 | Tunda | - | Buat class diagram pola Adapter (`QRIS/SNAP BI` & `VA`) |
+| T23 | Pola desain 2: Observer / Publish-Subscribe | A5 | Tunda | - | Buat class diagram Publisher-Broker-Subscriber |
+| T24 | Pola desain 3: Idempotent Receiver / Strategy | A5 | Tunda | - | Tentukan pola ke-3 (`CRN-01` / `R-2`) & buat class diagramnya |
+| T25 | 4+1 view dan pemetaan cloud | A2 | Tunda | - | Susun narasi BAB IV (IaaS/PaaS/SaaS, biaya, keamanan) |
+| T26 | Evaluasi ATAM dan ADR | A1 | Tunda | - | Lengkapi `adr/ADR-001`, `adr/ADR-002`, & `evaluasi/README.md` |
+| T27 | Matriks pelacakan driver | A1 | Tunda | - | Isi `evaluasi/matriks-pelacakan.md` |
+| T28 | Pengujian aktual skenario QA | A3 | Tunda | - | Buat simulasi/prototipe uji beban 50 TPS & simpan di `evaluasi/skenario-qa/` |
+| T29 | Repository dan bukti kontribusi | A1 | Tunda | - | Pastikan A1–A5 commit masing-masing & rapikan link LMS Kalam |
+| T30 | Kesimpulan, referensi, finalisasi | A1 | Tunda | - | Finalisasi PDF maks 30 hal BAB I–VI, logo UMI, tanpa placeholder |
 
 ## Rekap Status Pekerjaan
 | Selesai | Tunda | Gagal | Total Item |
 |---------|-------|-------|------------|
-| 0 | 30 | 0 | 30 |
+| 1 | 29 | 0 | 30 |
