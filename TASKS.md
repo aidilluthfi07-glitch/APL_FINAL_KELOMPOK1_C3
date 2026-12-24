@@ -11,8 +11,8 @@
 | ID | Item / Topik | PIC | Status | Bukti / Keluaran | Alasan / Tindak Lanjut |
 |----|--------------|-----|--------|------------------|------------------------|
 | T01 | Konteks dan stakeholder | A1 | Selesai | `README.md` | Identitas kelompok, 4 komponen inti, dan konvensi ID sudah ditetapkan |
-| T02 | Bukti observasi / wawancara | A1 | Tunda | - | Unggah gambar asli Bukti 1 (Portal Tagihan UMI) & Bukti 2 (Struk Lintas Bank) yang disensor ke `bukti/data-observasi/` |
-| T03 | Kebutuhan fungsional (`UC-01`–`UC-04`) | A3 | Tunda | - | Isi `add-iterations/01-driver-arsitektur.md` bagian 2.1 |
+| T02 | Bukti observasi / wawancara | A1 | Selesai | `struk.png` `tagihan.png` | Unggah gambar asli Bukti 1 (Portal Tagihan UMI) & Bukti 2 (Struk Lintas Bank) yang disensor ke `bukti/data-observasi/` |
+| T03 | Kebutuhan fungsional (`UC-01`–`UC-04`) | A3 | Selesai | `01-driver-arsitektur.md` | Isi `add-iterations/01-driver-arsitektur.md` bagian 2.1 |
 | T04 | Skenario atribut kualitas (`QA-01`–`QA-03`) | A3 | Tunda | - | Isi `add-iterations/01-driver-arsitektur.md` bagian 2.2 (6 elemen) |
 | T05 | Utility tree dan prioritas | A3 | Tunda | - | Isi tabel prioritas & buat gambar utility tree |
 | T06 | Kendala, concern, driver (`CON`, `CRN`) | A1 | Tunda | - | Isi `add-iterations/01-driver-arsitektur.md` bagian 2.3–2.5 |
