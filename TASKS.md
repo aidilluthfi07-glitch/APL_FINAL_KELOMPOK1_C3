@@ -12,9 +12,9 @@
 |----|--------------|-----|--------|------------------|------------------------|
 | T01 | Konteks dan stakeholder | A1 | Selesai | `README.md` | Identitas kelompok, 4 komponen inti, dan konvensi ID sudah ditetapkan |
 | T02 | Bukti observasi / wawancara | A1 | Selesai | `struk.png` `tagihan.png` | Unggah gambar asli Bukti 1 (Portal Tagihan UMI) & Bukti 2 (Struk Lintas Bank) yang disensor ke `bukti/data-observasi/` |
-| T03 | Kebutuhan fungsional (`UC-01`–`UC-04`) | A3 | Selesai | `add-iterations/01-driver-arsitektur.md` (2.1) | Sinkronkan nanti dengan Use Case Diagram (`T11`) |
-| T04 | Skenario atribut kualitas (`QA-01`–`QA-03`) | A3 | Selesai | `add-iterations/01-driver-arsitektur.md` (2.2) | Target rancangan lengkap 6 elemen; bukti uji aktual dilacak di `T28` |
-| T05 | Utility tree dan prioritas | A3 | Tunda | Tabel di `add-iterations/01-driver-arsitektur.md` (2.2b) | Tabel prioritas sudah selesai; tinggal ekspor gambar diagram Utility Tree ke `diagrams/export/00-konteks-dan-utility/` |
+| T03 | Kebutuhan fungsional (`UC-01`–`UC-04`) | A1 | Selesai | `add-iterations/01-driver-arsitektur.md` (2.1) | Sinkronkan nanti dengan Use Case Diagram (`T11`) |
+| T04 | Skenario atribut kualitas (`QA-01`–`QA-03`) | A1 | Selesai | `add-iterations/01-driver-arsitektur.md` (2.2) | Target rancangan lengkap 6 elemen; bukti uji aktual dilacak di `T28` |
+| T05 | Utility tree dan prioritas | A1 | Tunda | Tabel di `add-iterations/01-driver-arsitektur.md` (2.2b) | Tabel prioritas sudah selesai; tinggal ekspor gambar diagram Utility Tree ke `diagrams/export/00-konteks-dan-utility/` |
 | T06 | Kendala, concern, driver (`CON`, `CRN`) | A1 | Selesai | `add-iterations/01-driver-arsitektur.md` (2.3–2.5) | Review kembali bersama tim saat menyusun iterasi ADD |
 | T07 | Iterasi ADD 1 (`QA-01`, `CON-02`) | A2 | Tunda | - | Lengkapi `add-iterations/iterasi-1.md` Langkah 2–7 |
 | T08 | Iterasi ADD 2 (`QA-02`, `CON-01`) | A2 | Tunda | - | Lengkapi `add-iterations/iterasi-2.md` Langkah 2–7 |
