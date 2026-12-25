@@ -1,6 +1,6 @@
 # Matriks Pekerjaan Kelompok (Lampiran C)
 
-- **Tanggal Pembaruan:** 24/12/2026
+- **Tanggal Pembaruan:** 26/12/2026
 - **Verifikator (Koordinator):** Aidil Luthfi (`13020240291` / A1)
 
 **Definisi Status:**
@@ -14,17 +14,17 @@
 | T02 | Bukti observasi / wawancara | A1 | Selesai | `bukti/README.md`, `bukti/data-observasi/` | Bukti 1 (Portal Tagihan UMI) & Bukti 2 (Struk Lintas Bank) yang disensor sudah diunggah |
 | T03 | Kebutuhan fungsional (`UC-01`–`UC-04`) | A1 | Selesai | `add-iterations/01-driver-arsitektur.md` (2.1) | Sinkronkan nanti dengan Use Case Diagram (`T11`) |
 | T04 | Skenario atribut kualitas (`QA-01`–`QA-03`) | A1 | Selesai | `add-iterations/01-driver-arsitektur.md` (2.2) | Target rancangan lengkap 6 elemen; bukti uji aktual dilacak di `T28` |
-| T05 | Utility tree dan prioritas | A1 | Selesai | Tabel di `add-iterations/01-driver-arsitektur.md` (2.2b) | Tabel prioritas sudah selesai;Utility tree sudah selesai  |
+| T05 | Utility tree dan prioritas | A1 | Selesai | `add-iterations/01-driver-arsitektur.md` (2.2b), `diagrams/export/00-konteks-dan-utility/gambar-2-1-utility-tree.svg` | Sumber editable di `diagrams/src/gambar-2-1-utility-tree.drawio` |
 | T06 | Kendala, concern, driver (`CON`, `CRN`) | A1 | Selesai | `add-iterations/01-driver-arsitektur.md` (2.3–2.5) | Review kembali bersama tim saat menyusun iterasi ADD |
 | T07 | Iterasi ADD 1 (`QA-01`, `CON-02`) | A2 | Tunda | - | Lengkapi `add-iterations/iterasi-1.md` Langkah 2–7 |
 | T08 | Iterasi ADD 2 (`QA-02`, `CON-01`) | A2 | Tunda | - | Lengkapi `add-iterations/iterasi-2.md` Langkah 2–7 |
 | T09 | Iterasi ADD 3 (`QA-03`, `CRN-01`, `CRN-02`) | A5 | Tunda | - | Lengkapi `add-iterations/iterasi-3.md` Langkah 2–7 |
-| T10 | Diagram konteks | A4 | Tunda | - | Buat sumber `.puml`/`.drawio` dan ekspor `.svg`/`.png` (beri legenda) |
+| T10 | Diagram konteks | A4 | Tunda | - | Buat sumber `.drawio`/`.puml` dan ekspor `.svg`/`.png` (beri legenda) |
 | T11 | Use case diagram | A4 | Tunda | - | Buat sesuai `UC-01`–`UC-04` & notasi UML 2.5.1 |
-| T12 | Class diagram | A4 | Tunda | - | Pastikan nama kelas/operasi konsisten dengan Sequence |
-| T13 | Sequence diagram | A4 | Tunda | - | Buat alur transaksi QRIS bebas biaya |
-| T14 | Activity diagram | A4 | Tunda | - | Tambahkan swimlane Mahasiswa, Sistem UMI, & Bank/QRIS |
-| T15 | State machine diagram | A4 | Tunda | - | Buat siklus status tagihan/pembayaran hingga KRS terbuka |
+| T12 | Class diagram | A4 | Tunda | - | Pastikan nama kelas/operasi konsisten dengan Sequence (`T13`) |
+| T13 | Sequence diagram | A3 | Tunda | - | Buat alur transaksi QRIS bebas biaya (Process View) |
+| T14 | Activity diagram | A3 | Tunda | - | Tambahkan swimlane Mahasiswa, Sistem UMI, & Bank/QRIS (Process View) |
+| T15 | State machine diagram | A3 | Tunda | - | Buat siklus status tagihan/pembayaran hingga KRS terbuka (Process View) |
 | T16 | Component diagram | A4 | Tunda | - | Tampilkan 4 komponen inti + provided/required interface |
 | T17 | Package diagram | A4 | Tunda | - | Pisahkan paket dari node deployment |
 | T18 | Deployment diagram | A4 | Tunda | - | Tambahkan node server, Message Broker, DB, & protokol |
@@ -44,4 +44,4 @@
 ## Rekap Status Pekerjaan
 | Selesai | Tunda | Gagal | Total Item |
 |---------|-------|-------|------------|
-| 8 | 23 | 0 | 30 |
+| 8 | 22 | 0 | 30 |
