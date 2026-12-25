@@ -1,0 +1,126 @@
+<mxfile host="app.diagrams.net" modified="2026-12-26T00:57:00.000Z" agent="Gemini" version="24.7.17" type="device">
+  <diagram id="utility-tree-umi" name="Gambar 2.1 Utility Tree">
+    <mxGraphModel dx="1200" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="Gambar 2.1 Utility Tree — Layanan Pembayaran Biaya Pendidikan UMI" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Calibri;fontSize=15;fontStyle=1;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="760" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Non-UML Baku (Acuan ADD 3.0 / Bass dkk.) • Skala Prioritas: (Kepentingan Bisnis, Kesulitan Teknis) • Seluruh angka merupakan target rancangan" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Calibri;fontSize=10;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="40" y="54" width="840" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- Column Headers -->
+        <mxCell id="hdr_root" value="Utilitas Sistem" style="text;html=1;align=center;fontFamily=Calibri;fontSize=10;fontStyle=1;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="40" y="96" width="180" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_attr" value="Atribut Kualitas (ISO/IEC 25010)" style="text;html=1;align=center;fontFamily=Calibri;fontSize=10;fontStyle=1;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="270" y="96" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_ref" value="Penyempurnaan (Refinement)" style="text;html=1;align=center;fontFamily=Calibri;fontSize=10;fontStyle=1;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="510" y="96" width="230" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_qa" value="Skenario QA &amp; Prioritas" style="text;html=1;align=center;fontFamily=Calibri;fontSize=10;fontStyle=1;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="790" y="96" width="320" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Root Node -->
+        <mxCell id="root" value="&lt;b&gt;Utility&lt;/b&gt;&lt;br&gt;Layanan Pembayaran&lt;br&gt;Biaya Pendidikan UMI" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#0F766E;strokeColor=#134E4A;strokeWidth=2;fontColor=#FFFFFF;fontFamily=Calibri;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="275" width="180" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Attribute Nodes -->
+        <mxCell id="attr_mod" value="&lt;b&gt;Modifiability&lt;/b&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0369A1;strokeWidth=1.5;fontColor=#0C4A6E;fontFamily=Calibri;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="270" y="150" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_int" value="&lt;b&gt;Interoperability&lt;/b&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0369A1;strokeWidth=1.5;fontColor=#0C4A6E;fontFamily=Calibri;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="270" y="290" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_perf" value="&lt;b&gt;Performance&lt;/b&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0369A1;strokeWidth=1.5;fontColor=#0C4A6E;fontFamily=Calibri;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="270" y="430" width="190" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Refinement Nodes -->
+        <mxCell id="ref_mod" value="Kemudahan tambah kanal&lt;br&gt;pembayaran baru tanpa&lt;br&gt;mengubah modul inti" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1.2;fontColor=#0F172A;fontFamily=Calibri;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="510" y="140" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ref_int" value="Transaksi lintas bank&lt;br&gt;bebas biaya admin&lt;br&gt;(QRIS / SNAP BI)" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1.2;fontColor=#0F172A;fontFamily=Calibri;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="510" y="280" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ref_perf" value="Kecepatan konfirmasi lunas&lt;br&gt;&amp;amp; pembukaan akses KRS&lt;br&gt;saat beban puncak" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1.2;fontColor=#0F172A;fontFamily=Calibri;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="510" y="420" width="230" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Scenario Nodes -->
+        <mxCell id="qa01" value="&lt;b&gt;QA-01 — (H, M)&lt;/b&gt;&lt;br&gt;Integrasi kanal baru &amp;le; 3 hari kerja,&lt;br&gt;0 baris ubah pada &lt;i&gt;BillingInfoService&lt;/i&gt; &amp;amp;&lt;br&gt;&lt;i&gt;PaymentHistoryService&lt;/i&gt;, downtime 0 menit" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.5;fontColor=#1E293B;fontFamily=Calibri;fontSize=10.5;align=left;spacingLeft=10;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="790" y="135" width="320" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="qa02" value="&lt;b&gt;QA-02 — (H, M)&lt;/b&gt;&lt;br&gt;Pembayaran lintas bank via QRIS/SNAP BI:&lt;br&gt;biaya admin tambahan &lt;b&gt;Rp0&lt;/b&gt;,&lt;br&gt;kecocokan skema data &amp;ge; 99,9%" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.5;fontColor=#1E293B;fontFamily=Calibri;fontSize=10.5;align=left;spacingLeft=10;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="790" y="275" width="320" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="qa03" value="&lt;b&gt;QA-03 — (H, H) [ASR UTAMA]&lt;/b&gt;&lt;br&gt;Beban puncak &lt;b&gt;50 TPS&lt;/b&gt;: konfirmasi lunas&lt;br&gt;hingga akses KRS terbuka &amp;le; 5 detik (P95),&lt;br&gt;&lt;i&gt;message loss rate&lt;/i&gt; 0%" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=2;fontColor=#1E293B;fontFamily=Calibri;fontSize=10.5;align=left;spacingLeft=10;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="790" y="415" width="320" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Connectors: Root -> Attributes -->
+        <mxCell id="e_r_mod" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0F766E;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="root" target="attr_mod">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r_int" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0F766E;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="root" target="attr_int">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r_perf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0F766E;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="root" target="attr_perf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Connectors: Attributes -> Refinements -->
+        <mxCell id="e_m_r" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0369A1;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="attr_mod" target="ref_mod">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_i_r" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0369A1;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="attr_int" target="ref_int">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p_r" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0369A1;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="attr_perf" target="ref_perf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Connectors: Refinements -> Scenarios -->
+        <mxCell id="e_rm_q1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="ref_mod" target="qa01">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ri_q2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="ref_int" target="qa02">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_rp_q3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="ref_perf" target="qa03">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Legend Box -->
+        <mxCell id="legend_box" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="545" width="1070" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_title" value="LEGENDA:" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Calibri;fontSize=10.5;fontStyle=1;fontColor=#134E4A;" vertex="1" parent="1">
+          <mxGeometry x="58" y="555" width="90" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_hh_swatch" value="" style="rounded=0;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="58" y="586" width="22" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_hh_txt" value="(H, H) — ASR Utama (Prioritas Tertinggi)" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Calibri;fontSize=10;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="88" y="582" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_hm_swatch" value="" style="rounded=0;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="348" y="586" width="22" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_hm_txt" value="(H, M) — Prioritas Tinggi" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Calibri;fontSize=10;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="378" y="582" width="180" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_note" value="H = High, M = Medium, L = Low  •  Format pasangan: (Kepentingan Bisnis, Kesulitan Teknis)  •  Acuan ID: QA-01 (ex SK-1), QA-02 (ex SK-2), QA-03 (ex SK-3)  •  Kelompok 1 Kelas C3 UMI" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Calibri;fontSize=9.5;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="58" y="606" width="1020" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
