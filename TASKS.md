@@ -24,7 +24,7 @@
 | T12 | Class diagram | A4 | Tunda | - | Pastikan nama kelas/operasi konsisten dengan Sequence (`T13`) |
 | T13 | Sequence diagram | A3 | Selesai |diagrams/src/gambar-4-7-sequence.puml, diagrams/export/gambar-4-7-sequence.svg| Diagram Sequence telah dibuat menggunakan PlantUML dan hasil ekspor SVG sudah diunggah ke folder diagrams/export. |
 | T14 | Activity diagram | A3 | Selesai |diagrams/src/gambar-4-8-activity.puml, diagrams/export/gambar-4-8-activity.svg| Activity Diagram telah dibuat menggunakan PlantUML dengan tiga swimlane, yaitu Mahasiswa, Sistem UMI, dan Bank/QRIS. Diagram menggambarkan alur pembayaran QRIS hingga pembukaan akses KRS, termasuk kondisi pembayaran berhasil dan gagal.iew) |
-| T15 | State machine diagram | A3 | Tunda | - | Buat siklus status tagihan/pembayaran hingga KRS terbuka (Process View) |
+| T15 | State machine diagram | A3 | Selesai | diagrams/src/gambar-4-9-state-machine.puml, diagrams/export/gambar-4-9-state-machine.svg| State Machine Diagram telah dibuat menggunakan PlantUML. Diagram menggambarkan perubahan status tagihan mulai dari tagihan dibuat, menunggu pembayaran, verifikasi pembayaran, lunas, hingga akses KRS terbuka.w) |
 | T16 | Component diagram | A4 | Tunda | - | Tampilkan 4 komponen inti + provided/required interface |
 | T17 | Package diagram | A4 | Tunda | - | Pisahkan paket dari node deployment |
 | T18 | Deployment diagram | A4 | Tunda | - | Tambahkan node server, Message Broker, DB, & protokol |
@@ -44,4 +44,4 @@
 ## Rekap Status Pekerjaan
 | Selesai | Tunda | Gagal | Total Item |
 |---------|-------|-------|------------|
-| 10 | 20 | 0 | 30 |
+| 11 | 19 | 0 | 30 |
