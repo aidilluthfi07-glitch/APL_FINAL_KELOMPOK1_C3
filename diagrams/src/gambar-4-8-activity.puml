@@ -1,0 +1,62 @@
+
+@startuml
+title Activity Diagram - Pembayaran QRIS Bebas Biaya
+
+|Mahasiswa|
+start
+:Login ke Sistem UMI;
+:Melihat informasi tagihan;
+:Memilih metode pembayaran QRIS;
+
+|Sistem UMI|
+:Memeriksa data tagihan;
+if (Tagihan tersedia?) then (Ya)
+  :Membuat permintaan kode QRIS;
+else (Tidak)
+  :Menampilkan informasi tagihan tidak tersedia;
+  |Mahasiswa|
+  :Melihat informasi kesalahan;
+  stop
+endif
+
+|Bank/QRIS|
+:Menerima permintaan pembayaran;
+:Membuat kode QRIS;
+:Mengirim kode QRIS;
+
+|Sistem UMI|
+:Menerima dan menampilkan kode QRIS;
+
+|Mahasiswa|
+:Memindai kode QRIS;
+:Melakukan pembayaran;
+
+|Bank/QRIS|
+:Memproses pembayaran;
+if (Pembayaran berhasil?) then (Ya)
+  :Mengirim notifikasi pembayaran (Webhook);
+else (Tidak)
+  :Mengirim status pembayaran gagal;
+endif
+
+|Sistem UMI|
+if (Notifikasi valid dan pembayaran berhasil?) then (Ya)
+  :Memvalidasi notifikasi;
+  :Mencatat transaksi pembayaran;
+  :Memperbarui status tagihan menjadi Lunas;
+  :Meminta pembukaan akses KRS;
+
+  |Mahasiswa|
+  :Melihat konfirmasi pembayaran berhasil;
+  :Mengakses KRS;
+  stop
+else (Tidak)
+  :Mempertahankan status tagihan belum Lunas;
+  :Menampilkan informasi pembayaran gagal;
+
+  |Mahasiswa|
+  :Melihat informasi pembayaran gagal;
+  stop
+endif
+
+@enduml
