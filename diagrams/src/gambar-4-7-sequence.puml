@@ -1,0 +1,47 @@
+
+@startuml
+title Sequence Diagram - Pembayaran QRIS Bebas Biaya
+
+autonumber
+
+actor Mahasiswa
+participant "Sistem UMI" as UMI
+participant "Layanan Pembayaran" as Payment
+participant "Bank / QRIS" as QRIS
+participant "Layanan Tagihan" as Billing
+participant "Layanan Akademik (KRS)" as KRS
+
+Mahasiswa -> UMI: Login ke sistem
+UMI --> Mahasiswa: Menampilkan halaman utama
+
+Mahasiswa -> UMI: Melihat tagihan pendidikan
+UMI -> Billing: Meminta informasi tagihan
+Billing --> UMI: Mengirim data tagihan
+UMI --> Mahasiswa: Menampilkan jumlah tagihan
+
+Mahasiswa -> UMI: Memilih pembayaran QRIS
+UMI -> Payment: Membuat transaksi QRIS
+Payment -> QRIS: Meminta kode QRIS
+QRIS --> Payment: Mengirim kode QRIS
+Payment --> UMI: Mengirim kode QRIS
+UMI --> Mahasiswa: Menampilkan kode QRIS
+
+Mahasiswa -> QRIS: Memindai dan membayar QRIS
+QRIS -> Payment: Mengirim notifikasi pembayaran (Webhook)
+
+Payment -> Payment: Memvalidasi notifikasi
+
+alt Pembayaran berhasil dan valid
+    Payment -> Billing: Memperbarui status tagihan
+    Billing --> Payment: Status tagihan Lunas
+    Payment -> KRS: Meminta pembukaan akses KRS
+    KRS --> Payment: Akses KRS dibuka
+    Payment --> UMI: Mengirim konfirmasi pembayaran
+    UMI --> Mahasiswa: Menampilkan pembayaran berhasil
+    UMI --> Mahasiswa: Menampilkan akses KRS terbuka
+else Pembayaran gagal atau tidak valid
+    Payment --> UMI: Mengirim status gagal
+    UMI --> Mahasiswa: Menampilkan pembayaran belum berhasil
+end
+
+@enduml
