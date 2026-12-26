@@ -44,4 +44,4 @@
 ## Rekap Status Pekerjaan
 | Selesai | Tunda | Gagal | Total Item |
 |---------|-------|-------|------------|
-| 9 | 22 | 0 | 30 |
+| 9 | 21 | 0 | 30 |
