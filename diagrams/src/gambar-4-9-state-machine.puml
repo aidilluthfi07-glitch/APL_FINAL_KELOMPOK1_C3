@@ -1,0 +1,21 @@
+@startuml
+title State Machine Diagram - Status Pembayaran dan Akses KRS
+
+[*] --> Tagihan_Dibuat
+
+Tagihan_Dibuat --> Menunggu_Pembayaran : Tagihan diterbitkan
+
+Menunggu_Pembayaran --> Menunggu_Verifikasi : Mahasiswa membayar QRIS
+
+Menunggu_Verifikasi --> Lunas : Pembayaran berhasil\nWebhook valid
+Menunggu_Verifikasi --> Menunggu_Pembayaran : Pembayaran gagal
+
+Menunggu_Pembayaran --> Kedaluwarsa : Batas waktu pembayaran habis
+
+Kedaluwarsa --> Menunggu_Pembayaran : Tagihan diterbitkan ulang
+
+Lunas --> KRS_Terbuka : Sistem membuka akses KRS
+
+KRS_Terbuka --> [*]
+
+@enduml
