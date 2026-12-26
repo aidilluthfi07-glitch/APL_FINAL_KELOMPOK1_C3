@@ -22,7 +22,8 @@
 | T10 | Diagram konteks | A4 | Tunda | - | Buat sumber `.drawio`/`.puml` dan ekspor `.svg`/`.png` (beri legenda) |
 | T11 | Use case diagram | A4 | Tunda | - | Buat sesuai `UC-01`–`UC-04` & notasi UML 2.5.1 |
 | T12 | Class diagram | A4 | Tunda | - | Pastikan nama kelas/operasi konsisten dengan Sequence (`T13`) |
-| T13 | Sequence diagram | A3 | Tunda | - | Buat alur transaksi QRIS bebas biaya (Process View) |
+| T13 | Sequence diagram | A3 | Selesai |diagrams/src/gambar-4-7-sequence.puml
+diagrams/export/gambar-4-7-sequence.svg| Diagram Sequence telah dibuat menggunakan PlantUML dan hasil ekspor SVG sudah diunggah ke folder diagrams/export. |
 | T14 | Activity diagram | A3 | Tunda | - | Tambahkan swimlane Mahasiswa, Sistem UMI, & Bank/QRIS (Process View) |
 | T15 | State machine diagram | A3 | Tunda | - | Buat siklus status tagihan/pembayaran hingga KRS terbuka (Process View) |
 | T16 | Component diagram | A4 | Tunda | - | Tampilkan 4 komponen inti + provided/required interface |
