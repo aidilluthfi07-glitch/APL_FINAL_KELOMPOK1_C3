@@ -1,0 +1,96 @@
+@startuml
+title Gambar 4.12 Pola Arsitektur Terpilih — Sistem Pembayaran UMI\n(Microkernel / Plugin-Adapter & Publish–Subscribe / Broker Topology)
+
+top to bottom direction
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName Calibri
+skinparam defaultFontSize 12
+skinparam ArrowThickness 1.4
+skinparam packageStyle rectangle
+
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #2C3E50
+}
+
+' =========================
+' POLA 1: PLUGIN / ADAPTER
+' =========================
+package "Pola 1: Microkernel / Plugin–Adapter (ADR-001)" as pat_plugin #FFF7E6 {
+  rectangle "Core System\n**PaymentGatewayService**\n• createPaymentInstrument(billId, channel)\n[Stabil — 0 baris ubah saat kanal baru]" as core_pg #FFFFFF
+
+  interface "Kontrak / Port Internal\n**«interface» PaymentChannelAdapter**\n+ createInstrument(billId, amount)" as port #FFFDF7
+
+  package "Plugins Kanal Pembayaran (Dapat Ditambah Independen)" as plugins #FFFFFF {
+    rectangle "Plugin Utama\n**QRIS / SNAP BI Adapter**\n• generateDynamicQR(billId, amount)\n• Admin Rp0 (QA-02)\n• OAuth 2.0 + RSA-SHA256 (CON-01)" as p_qris #EEF5FF
+    rectangle "Plugin Fallback\n**Virtual Account Multi-Bank Adapter**\n• generateVA(billId, bankCode, amount)\n• Kompatibilitas lama (CON-02, R-1)" as p_va #F8F9F9
+    rectangle "Plugin Masa Depan\n**(mis. e-Wallet / Kanal Baru)**\n• ≤ 3 hari kerja, downtime 0 mnt\n  (QA-01 — tidak aktif saat ini)" as p_future #FDFEFE
+  }
+}
+
+core_pg -[#B9770E,bold]-> port : memanggil melalui\nabstraksi
+p_qris .[#B9770E].|> port : mengimplementasi
+p_va .[#566573].|> port : mengimplementasi
+p_future .[#7F8C8D,dashed].|> port : ekstensi nanti
+
+' =========================
+' POLA 2: PUB-SUB / BROKER
+' =========================
+package "Pola 2: Publish–Subscribe / Broker Topology (ADR-002)" as pat_pubsub #EEFBF3 {
+  rectangle "Producer / Event Emitter\n**PaymentCallbackService**\n• handleCallback(payload, signature)\n• verifySignature(RSA-SHA256)\n• normalizeToEvent()\n[Balas HTTP 200 OK < 1 dtk]" as producer #FFFFFF
+
+  queue "Channel / Event Broker\n**Message Broker / Queue**\nTopic/Queue: payment.success\n• Buffer lonjakan 50 TPS\n• Retry & message loss 0% (QA-03)" as broker #DDF5E6
+
+  rectangle "Idempotent Consumer\n**PaymentHistoryService**\n• Cek unique transaction_id (CRN-01, R-2)\n• recordPaidAndUnlockKRS(event)\n• Target selesai ≤ 5 dtk P95 (QA-03)" as consumer #FFFFFF
+
+  rectangle "Layanan Terisolasi\n**BillingInfoService**\n• getActiveBill(nim)\n• updateBillStatus(billId, \"Lunas\")\n[0 baris ubah saat kanal baru — QA-01]" as billing #EEF5FF
+}
+
+database "Database Akademik &\nBilling UMI" as db #F4F6F7
+
+cloud "Jaringan QRIS Nasional /\nSNAP BI" as ext_qris #F9F9F9
+cloud "Mitra Perbankan /\nPayment Aggregator" as ext_bank #F9F9F9
+
+' Hubungan eksternal Pola 1
+p_qris -[#1F5AA6]-> ext_qris : HTTPS / SNAP BI (UC-02)
+p_va -[#1F5AA6,dashed]-> ext_bank : HTTPS (fallback VA)
+
+' Hubungan Pola 2 (Broker Topology)
+ext_qris -[#1F5AA6]-> producer : Webhook pelunasan (UC-03)
+ext_bank -[#1F5AA6,dashed]-> producer : Webhook VA (fallback)
+
+producer -[#1E8449,bold]-> broker : Publish\nPaymentSuccessEvent
+broker -[#1E8449,bold]-> consumer : Deliver / Subscribe\n(Asinkron)
+consumer -[#1F5AA6]-> billing : updateBillStatus(billId, \"Lunas\")
+consumer -[#566573]-> db : Simpan riwayat &\nbuka KRS (UC-04)
+billing -[#566573]-> db : Baca/update tagihan (UC-01)
+
+note right of pat_plugin
+  **Mengapa Pola Plugin–Adapter?**
+  • Menurunkan coupling kode lama ke 1 bank
+  • Memenuhi **QA-01** (modifiabilitas) &
+    **QA-02** (interoperabilitas SNAP BI)
+  • Detail kelas dibahas di **Gambar 4.13 (T22)**
+end note
+
+note right of pat_pubsub
+  **Mengapa Pola Pub–Sub / Broker?**
+  • Menghilangkan blocking sinkron saat
+    gelombang bayar akhir masa KRS
+  • Memenuhi **QA-03** (50 TPS, P95 ≤ 5 dtk)
+    & mitigasi duplikasi **CRN-01 / R-2**
+  • Detail kelas dibahas di **Gambar 4.14 (T23)**
+    dan **Gambar 4.15 (T24)**
+end note
+
+legend bottom left
+  |= Simbol / Warna |= Arti (Non-UML — Legenda Pola Arsitektur) |
+  | Kuning lembut (#FFF7E6) | **Pola Microkernel / Plugin–Adapter** (**ADR-001**) |
+  | Hijau lembut (#EEFBF3) | **Pola Publish–Subscribe / Broker** (**ADR-002**) |
+  | Garis solid tebal | Koordinasi utama pola (kontrak port / alur *event* asinkron) |
+  | Garis putus-putus | Jalur *fallback* VA (**CON-02, R-1**) atau ekstensi kanal masa depan |
+  | Panah segitiga putus-putus | Realisasi / implementasi kontrak `PaymentChannelAdapter` |
+  | **Catatan Batas** | Diagram ini fokus pada **pola arsitektur** (bukan *gaya makro* di Gambar 4.11, bukan *blueprint* di Gambar 4.2, dan bukan detail *class diagram* pola desain di Gambar 4.13–4.15). |
+endlegend
+@enduml
