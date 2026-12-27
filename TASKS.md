@@ -37,11 +37,11 @@
 | T25 | 4+1 view dan pemetaan cloud | A2 | Tunda | - | Susun narasi BAB IV (IaaS/PaaS/SaaS, biaya, keamanan) |
 | T26 | Evaluasi ATAM dan ADR | A1 | Selesai | `adr/ADR-001-*.md`, `adr/ADR-002-*.md`, `evaluasi/README.md` | Salin ke BAB V laporan PDF saat finalisasi (`T30`) |
 | T27 | Matriks pelacakan driver | A1 | Selesai | `evaluasi/matriks-pelacakan.md` | Verifikasi ulang nomor gambar setelah diagram selesai diekspor |
-| T28 | Pengujian aktual skenario QA | A3 | Tunda | - | Buat simulasi/prototipe uji beban 50 TPS & simpan di `evaluasi/skenario-qa/` |
+| T28 | Pengujian aktual skenario QA | A3 | Selesai | evaluasi/skenario-qa/mock_api.py, evaluasi/skenario-qa/load-test.js,evaluasi/skenario-qa/README.md, evaluasi/skenario-qa/hasil-qa03.txt | Pengujian beban QA-03 telah dilakukan menggunakan k6 pada mock API dengan target 50 TPS selama 60 detik. Hasil menunjukkan 3.000 request berhasil diproses, P95 sebesar 6,33 ms, HTTP gagal 0%, dan tidak ada dropped iterations maupun message loss.` |
 | T29 | Repository dan bukti kontribusi | A1 | Tunda | Progres A1 sudah masuk | Menunggu commit A2–A5 & buat link LMS Kalam |
 | T30 | Kesimpulan, referensi, finalisasi | A1 | Tunda | - | Finalisasi PDF maks 30 hal BAB I–VI, logo UMI, tanpa placeholder |
 
 ## Rekap Status Pekerjaan
 | Selesai | Tunda | Gagal | Total Item |
 |---------|-------|-------|------------|
-| 11 | 19 | 0 | 30 |
+| 12 | 18 | 0 | 30 |
