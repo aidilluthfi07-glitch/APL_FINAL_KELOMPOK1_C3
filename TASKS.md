@@ -18,7 +18,7 @@
 | T06 | Kendala, concern, driver (`CON`, `CRN`) | A1 | Selesai | `add-iterations/01-driver-arsitektur.md` (2.3–2.5) | Review kembali bersama tim saat menyusun iterasi ADD |
 | T07 | Iterasi ADD 1 (`QA-01`, `CON-02`) | A1 | Selesai | `add-iterations/iterasi-1.md` | Dekomposisi 4 komponen inti & pola *Adapter* (`ADR-001`) |
 | T08 | Iterasi ADD 2 (`QA-02`, `CON-01`) | A1 | Selesai | `add-iterations/iterasi-2.md` | Interoperabilitas QRIS/SNAP BI & *fallback* VA (`ADR-001`) |
-| T09 | Iterasi ADD 3 (`QA-03`, `CRN-01`, `CRN-02`) | A5 | tunda | - | Lengkapi `add-iterations/iterasi-3.md` Langkah 2–7 |
+| T09 | Iterasi ADD 3 (`QA-03`, `CRN-01`, `CRN-02`) | A5 | Selesai | add-iterations/iterasi-3.md | Lengkapi `add-iterations/iterasi-3.md` Langkah 2–7 |
 | T10 | Diagram konteks | A4 | Selesai | diagram/src/gambar-4-1-konteks.drawio, diagram/export/00-konteks-dan-utility/gambar-4-1-konteks.svg | Buat sumber `.drawio`/`.puml` dan ekspor `.svg`/`.png` (beri legenda) |
 | T11 | Use case diagram | A4 | Selesai | diagrams/src/gambar-4-3-use-case.drawio, diagrams/export/01-uml-4plus1/gambar-4-3-use-case.svg | Buat sesuai `UC-01`–`UC-04` & notasi UML 2.5.1 |
 | T12 | Class diagram | A4 | Selesai | diagrams/src/gambar-4-4-class.drawio, diagrams/export/01-uml-4plus1/gambar-4-4-class.svg | Pastikan nama kelas/operasi konsisten dengan Sequence (`T13`) |
