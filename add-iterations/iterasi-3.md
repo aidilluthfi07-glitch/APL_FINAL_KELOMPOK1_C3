@@ -5,7 +5,7 @@
 - **Rujukan hasil sebelumnya:** Iterasi 2 (`iterasi-2.md`)
 
 ## Langkah 2. Tujuan Iterasi & Driver Terpilih
-- **Tujuan iterasi:** []
+- **Tujuan iterasi:** [Merancang mekanisme antrean asinkron (asynchronous processing) dan buffering agar lonjakan beban hingga 50 TPS (transactions per second) saat tenggat KRS tidak membebani database utama, sehingga transaksi tetap diproses dengan andal tanpa timeout atau deadlock]
 - **ID driver & alasan pemilihan:** [ID driver]
 
 ## Langkah 3. Elemen yang Disempurnakan
