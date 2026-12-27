@@ -32,7 +32,7 @@
 | PaymentEventConsumer | Mengonsumsi *event* dengan *rate* terkendali, memastikan sifat *idempotent*, dan memperbarui status tagihan serta notifikasi mahasiswa. | consume(PaymentSuccessEvent)`, `handleRetry() |
 
 ## Langkah 6. Sketsa View & Keputusan Desain
-- **File sketsa:** [Tautan ke `diagrams/export/...`]
+- **File sketsa:** [diagrams/export/01-uml-4plus1/gambar-4-7-sequence.svg` *(perlu pembaruan bagian A5 — alur publish ke queue)]
 
 | Keputusan / Lokasi | Driver | Rasional / Asumsi | ID ADR |
 |--------------------|--------|-------------------|--------|
