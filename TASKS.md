@@ -26,7 +26,7 @@
 | T14 | Activity diagram | A3 | Selesai | `diagrams/src/gambar-4-8-activity.puml`, `diagrams/export/01-uml-4plus1/gambar-4-8-activity.svg` | Tiga swimlane (`Mahasiswa`, `Sistem UMI`, `Jaringan QRIS Nasional / SNAP BI`) mencakup cabang berhasil, gagal, dan duplikat |
 | T15 | State machine diagram | A3 | Selesai | `diagrams/src/gambar-4-9-state-machine.puml`, `diagrams/export/01-uml-4plus1/gambar-4-9-state-machine.svg` | Objek tunggal `Tagihan / Transaksi Pembayaran` dengan format transisi `event [guard] / effect` sesuai UML 2.5.1 |
 | T16 | Component diagram | A4 | Selesai | diagrams/src/gambar-4-5-component.drawio, diagrams/export/01-uml-4plus1/gambar-4-5-component.svg | Tampilkan 4 komponen inti + provided/required interface |
-| T17 | Package diagram | A4 | Tunda | - | Pisahkan paket dari node deployment |
+| T17 | Package diagram | A4 | Selesai | diagrams/src/gambar-4-6-package.drawio, diagrams/export/01-uml-4plus1/gambar-4-6-package.svg | Pisahkan paket dari node deployment |
 | T18 | Deployment diagram | A4 | Tunda | - | Tambahkan node server, Message Broker, DB, & protokol |
 | T19 | Blueprint arsitektur | A4 | Selesai | diagram/src/gambar-4-2-arsitektur.drawio, diagram/export/00-konteks-dan-utility/gambar-4-2-arsitektur.svg | Gambarkan menyeluruh + legenda (non-UML baku) |
 | T20 | Gaya arsitektur terpilih | A5 | Tunda | - | Buat diagram gaya terpisah dari blueprint & deployment |
