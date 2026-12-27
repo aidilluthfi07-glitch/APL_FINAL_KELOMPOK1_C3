@@ -11,7 +11,7 @@
 ## Langkah 3. Elemen yang Disempurnakan
 | Elemen | Kondisi Awal / Alasan Dipilih |
 |--------|-------------------------------|
-| [PaymentCallbackService] | [Alasan] |
+| PaymentCallbackService | ada Iterasi 2 sudah dapat memvalidasi dan menormalisasi *webhook* menjadi `PaymentSuccessEvent`, namun pemrosesan lanjutan ke database masih berpotensi *blocking* / sinkron saat lonjakan 50 TPS. |
 
 ## Langkah 4. Konsep Desain & Alternatif (>= 2 per Driver)
 | Driver | Alternatif | Kelebihan | Kekurangan | Pilihan |
