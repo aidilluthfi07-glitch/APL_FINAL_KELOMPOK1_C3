@@ -12,8 +12,8 @@
 | Elemen | Kondisi Awal / Alasan Dipilih |
 |--------|-------------------------------|
 | PaymentCallbackService | ada Iterasi 2 sudah dapat memvalidasi dan menormalisasi *webhook* menjadi `PaymentSuccessEvent`, namun pemrosesan lanjutan ke database masih berpotensi *blocking* / sinkron saat lonjakan 50 TPS. |
-| `BillingService` / Database Tagihan |
-| *Message Broker* (Elemen Baru) |
+| `BillingService` / Database Tagihan | Perlu dilindungi dari lonjakan operasi *write* langsung secara bersamaan dengan menerapkan pola konsumsi antrean terkontrol (*throttled consumer*). |
+| *Message Broker* (Elemen Baru) | Belum ada di Iterasi 2; diperlukan sebagai *buffer* antara `PaymentCallbackService` dan layanan pembaruan status tagihan. |
 
 ## Langkah 4. Konsep Desain & Alternatif (>= 2 per Driver)
 | Driver | Alternatif | Kelebihan | Kekurangan | Pilihan |
