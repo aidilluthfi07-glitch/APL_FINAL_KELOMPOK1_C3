@@ -16,8 +16,8 @@
 | T04 | Skenario atribut kualitas (`QA-01`–`QA-03`) | A1 | Selesai | `add-iterations/01-driver-arsitektur.md` (2.2) | Target rancangan lengkap 6 elemen; bukti uji aktual dilacak di `T28` |
 | T05 | Utility tree dan prioritas | A1 | Selesai | `add-iterations/01-driver-arsitektur.md` (2.2b), `diagrams/export/00-konteks-dan-utility/gambar-2-1-utility-tree.svg` | Sumber editable di `diagrams/src/gambar-2-1-utility-tree.drawio` |
 | T06 | Kendala, concern, driver (`CON`, `CRN`) | A1 | Selesai | `add-iterations/01-driver-arsitektur.md` (2.3–2.5) | Review kembali bersama tim saat menyusun iterasi ADD |
-| T07 | Iterasi ADD 1 (`QA-01`, `CON-02`) | A2 | Tunda | - | Lengkapi `add-iterations/iterasi-1.md` Langkah 2–7 |
-| T08 | Iterasi ADD 2 (`QA-02`, `CON-01`) | A2 | Tunda | - | Lengkapi `add-iterations/iterasi-2.md` Langkah 2–7 |
+| T07 | Iterasi ADD 1 (`QA-01`, `CON-02`) | A1 | Selesai | `add-iterations/iterasi-1.md` | Dekomposisi 4 komponen inti & pola *Adapter* (`ADR-001`) |
+| T08 | Iterasi ADD 2 (`QA-02`, `CON-01`) | A1 | Selesai | `add-iterations/iterasi-2.md` | Interoperabilitas QRIS/SNAP BI & *fallback* VA (`ADR-001`) |
 | T09 | Iterasi ADD 3 (`QA-03`, `CRN-01`, `CRN-02`) | A5 | Tunda | - | Lengkapi `add-iterations/iterasi-3.md` Langkah 2–7 |
 | T10 | Diagram konteks | A4 | Tunda | - | Buat sumber `.drawio`/`.puml` dan ekspor `.svg`/`.png` (beri legenda) |
 | T11 | Use case diagram | A4 | Tunda | - | Buat sesuai `UC-01`–`UC-04` & notasi UML 2.5.1 |
@@ -34,7 +34,7 @@
 | T22 | Pola desain 1: Adapter Pattern | A5 | Tunda | - | Buat class diagram pola Adapter (`QRIS/SNAP BI` & `VA`) |
 | T23 | Pola desain 2: Observer / Publish-Subscribe | A5 | Tunda | - | Buat class diagram Publisher-Broker-Subscriber |
 | T24 | Pola desain 3: Idempotent Receiver / Strategy | A5 | Tunda | - | Tentukan pola ke-3 (`CRN-01` / `R-2`) & buat class diagramnya |
-| T25 | 4+1 view dan pemetaan cloud | A2 | Tunda | - | Susun narasi BAB IV (IaaS/PaaS/SaaS, biaya, keamanan) |
+| T25 | 4+1 view dan pemetaan cloud | A1 | Selesai | `docs/pemetaan-cloud-bab-iv.md` | Pemetaan 4+1 views, IaaS/PaaS/SaaS, biaya, keamanan, dan operasi |
 | T26 | Evaluasi ATAM dan ADR | A1 | Selesai | `adr/ADR-001-*.md`, `adr/ADR-002-*.md`, `evaluasi/README.md` | Salin ke BAB V laporan PDF saat finalisasi (`T30`) |
 | T27 | Matriks pelacakan driver | A1 | Selesai | `evaluasi/matriks-pelacakan.md` | Verifikasi ulang nomor gambar setelah diagram selesai diekspor |
 | T28 | Pengujian aktual skenario QA | A3 | Selesai | `evaluasi/skenario-qa/mock_api.py`, `evaluasi/skenario-qa/load-test.js`, `evaluasi/skenario-qa/README.md`, `evaluasi/skenario-qa/hasil-qa03.txt`, `evaluasi/skenario-qa/statistik-mock-api.txt` | Uji beban `QA-03` simulasi lokal `k6` (50 TPS, 60 dtk, 3.000 req, P95 `6,33 ms`, HTTP gagal `0%`, *message loss* `0`, duplikat `0`); dicatat tegas bukan uji produksi |
@@ -44,4 +44,4 @@
 ## Rekap Status Pekerjaan
 | Selesai | Tunda | Gagal | Total Item |
 |---------|-------|-------|------------|
-| 12 | 18 | 0 | 30 |
+| 15 | 15 | 0 | 30 |
