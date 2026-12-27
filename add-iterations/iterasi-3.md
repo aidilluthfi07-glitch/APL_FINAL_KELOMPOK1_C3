@@ -6,7 +6,7 @@
 
 ## Langkah 2. Tujuan Iterasi & Driver Terpilih
 - **Tujuan iterasi:** [Merancang mekanisme antrean asinkron (asynchronous processing) dan buffering agar lonjakan beban hingga 50 TPS (transactions per second) saat tenggat KRS tidak membebani database utama, sehingga transaksi tetap diproses dengan andal tanpa timeout atau deadlock]
-- **ID driver & alasan pemilihan:** [ID driver]
+- **ID driver & alasan pemilihan:** [`QA-03` (*Performance / Scalability*, `(H, H)` — ASR utama), dipilih berdasarkan kesimpulan Iterasi 2 untuk melindungi database dari lonjakan lalu lintas pembayaran dan *webhook callback* saat tenggat KRS.]
 
 ## Langkah 3. Elemen yang Disempurnakan
 | Elemen | Kondisi Awal / Alasan Dipilih |
