@@ -1,0 +1,125 @@
+@startuml
+title Gambar 4.13 Class Diagram Pola Desain 1: Adapter Pattern\n(Integrasi QRIS / SNAP BI & Virtual Account Multi-Bank — ADR-001)
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam defaultFontName Calibri
+skinparam defaultFontSize 11
+skinparam ArrowThickness 1.3
+skinparam packageStyle rectangle
+
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #2C3E50
+  HeaderBackgroundColor #EEF5FF
+}
+
+skinparam interface {
+  BackgroundColor #FFFDF7
+  BorderColor #B9770E
+}
+
+' =========================
+' CLIENT & TARGET INTERFACE
+' =========================
+class PaymentGatewayService <<Client>> {
+  - adapters : Map<String, PaymentChannelAdapter>
+  - defaultChannel : String = "QRIS"
+  + createPaymentInstrument(billId : String, channel : String) : PaymentInstrument
+  + registerAdapter(channel : String, adapter : PaymentChannelAdapter) : void
+  + fallbackToVA(billId : String, bankCode : String) : PaymentInstrument
+}
+
+interface PaymentChannelAdapter <<Target>> {
+  + createInstrument(billId : String, amount : Decimal) : PaymentInstrument
+  + getChannelCode() : String
+  + getAdminFee() : Decimal
+}
+
+class PaymentInstrument <<DTO>> {
+  - billId : String
+  - channel : String
+  - paymentCode : String
+  - amount : Decimal
+  - adminFee : Decimal
+  - expiresAt : DateTime
+}
+
+' =========================
+' CONCRETE ADAPTERS
+' =========================
+class QRISSnapBIAdapter <<Adapter>> {
+  - snapClient : SnapBIQRISClient
+  - merchantId : String
+  - oauthToken : String
+  - rsaPrivateKeyRef : String
+  + createInstrument(billId : String, amount : Decimal) : PaymentInstrument
+  + generateDynamicQR(billId : String, amount : Decimal) : PaymentInstrument
+  + getChannelCode() : String
+  + getAdminFee() : Decimal
+  - signPayload(payload : String) : String
+}
+
+class VirtualAccountMultiBankAdapter <<Adapter>> {
+  - bankClient : BankVAGatewayClient
+  - defaultBankCode : String
+  + createInstrument(billId : String, amount : Decimal) : PaymentInstrument
+  + generateVA(billId : String, bankCode : String, amount : Decimal) : PaymentInstrument
+  + getChannelCode() : String
+  + getAdminFee() : Decimal
+}
+
+' =========================
+' ADAPTEES (EKSTERNAL)
+' =========================
+class SnapBIQRISClient <<Adaptee>> {
+  - baseUrl : String
+  + postGenerateQR(token : String, signature : String, payload : JSON) : JSON
+}
+
+class BankVAGatewayClient <<Adaptee>> {
+  - endpointUrl : String
+  + requestVirtualAccount(bankCode : String, refId : String, nominal : Long) : JSON
+}
+
+' =========================
+' RELASI UML 2.5.1
+' =========================
+PaymentGatewayService o--> "1..*" PaymentChannelAdapter : delegates to\n(adapters)
+PaymentGatewayService ..> PaymentInstrument : returns
+
+QRISSnapBIAdapter ..|> PaymentChannelAdapter
+VirtualAccountMultiBankAdapter ..|> PaymentChannelAdapter
+
+QRISSnapBIAdapter --> "1" SnapBIQRISClient : adapts
+VirtualAccountMultiBankAdapter --> "1" BankVAGatewayClient : adapts
+
+QRISSnapBIAdapter ..> PaymentInstrument : creates
+VirtualAccountMultiBankAdapter ..> PaymentInstrument : creates
+
+' =========================
+' CATATAN TRACEABILITY
+' =========================
+note top of PaymentGatewayService
+  Tidak bergantung langsung pada
+  format JSON/protokol bank atau QRIS.
+  Penambahan kanal baru tidak mengubah
+  **BillingInfoService** & **PaymentHistoryService**
+  (**QA-01**: 0 baris ubah).
+end note
+
+note bottom of QRISSnapBIAdapter
+  **Kanal Utama (ADR-001, QA-02, CON-01):**
+  • `getAdminFee()` mengembalikan **Rp0**
+  • Autentikasi **OAuth 2.0** + tanda tangan **RSA-SHA256**
+  • Menjembatani antarmuka internal ke spesifikasi **SNAP BI**
+end note
+
+note bottom of VirtualAccountMultiBankAdapter
+  **Kanal Fallback (CON-02, R-1):**
+  • Digunakan saat switching QRIS tidak tersedia
+  • Menjaga kompatibilitas mitra perbankan lama
+end note
+
+@enduml
