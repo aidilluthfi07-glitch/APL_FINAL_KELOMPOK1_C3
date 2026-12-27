@@ -29,11 +29,11 @@
 | T17 | Package diagram | A4 | Selesai | diagrams/src/gambar-4-6-package.drawio, diagrams/export/01-uml-4plus1/gambar-4-6-package.svg | Pisahkan paket dari node deployment |
 | T18 | Deployment diagram | A4 | Selesai | diagrams/src/gambar-4-10-deployment.drawio, diagrams/export/01-uml-4plus1/gambar-4-10-deployment.svg | Tambahkan node server, Message Broker, DB, & protokol |
 | T19 | Blueprint arsitektur | A4 | Selesai | diagram/src/gambar-4-2-arsitektur.drawio, diagram/export/00-konteks-dan-utility/gambar-4-2-arsitektur.svg | Gambarkan menyeluruh + legenda (non-UML baku) |
-| T20 | Gaya arsitektur terpilih | A5 | Tunda | - | Buat diagram gaya terpisah dari blueprint & deployment |
-| T21 | Pola arsitektur terpilih | A5 | Tunda | - | Buat diagram Microkernel/Adapter & Event-Driven terpisah |
-| T22 | Pola desain 1: Adapter Pattern | A5 | Tunda | - | Buat class diagram pola Adapter (`QRIS/SNAP BI` & `VA`) |
-| T23 | Pola desain 2: Observer / Publish-Subscribe | A5 | Tunda | - | Buat class diagram Publisher-Broker-Subscriber |
-| T24 | Pola desain 3: Idempotent Receiver / Strategy | A5 | Tunda | - | Tentukan pola ke-3 (`CRN-01` / `R-2`) & buat class diagramnya |
+| T20 | Gaya arsitektur terpilih | A5 | Selesai | - | Buat diagram gaya terpisah dari blueprint & deployment |
+| T21 | Pola arsitektur terpilih | A5 | Selesai | - | Buat diagram Microkernel/Adapter & Event-Driven terpisah |
+| T22 | Pola desain 1: Adapter Pattern | A5 | Selesai | - | Buat class diagram pola Adapter (`QRIS/SNAP BI` & `VA`) |
+| T23 | Pola desain 2: Observer / Publish-Subscribe | A5 | Selesai | - | Buat class diagram Publisher-Broker-Subscriber |
+| T24 | Pola desain 3: Idempotent Receiver / Strategy | A5 | Selesai | - | Tentukan pola ke-3 (`CRN-01` / `R-2`) & buat class diagramnya |
 | T25 | 4+1 view dan pemetaan cloud | A1 | Selesai | `docs/pemetaan-cloud-bab-iv.md` | Pemetaan 4+1 views, IaaS/PaaS/SaaS, biaya, keamanan, dan operasi |
 | T26 | Evaluasi ATAM dan ADR | A1 | Selesai | `adr/ADR-001-*.md`, `adr/ADR-002-*.md`, `evaluasi/README.md` | Salin ke BAB V laporan PDF saat finalisasi (`T30`) |
 | T27 | Matriks pelacakan driver | A1 | Selesai | `evaluasi/matriks-pelacakan.md` | Verifikasi ulang nomor gambar setelah diagram selesai diekspor |
