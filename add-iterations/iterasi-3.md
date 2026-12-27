@@ -22,7 +22,7 @@
 | QA-03 | Opsi B: Introduce Concurrency / Async Queue (`Message Broker` + `PaymentEventConsumer`) | Meratakan beban *write* ke database (*load leveling*), waktu respons *webhook* ke bank cepat (`< 200 ms`), dan lebih tahan terhadap lonjakan trafik. | Menambah kompleksitas operasional (pemantauan antrean, *retry*, dan *Dead Letter Queue*) serta konsistensi menjadi *eventual consistency*. | Dipilih |
 
 **Rasional pilihan, asumsi, dan dampak ke driver lain:**
-[Tuliskan alasan.]
+[Opsi B dipilih karena paling efektif menjaga stabilitas database utama saat terjadi lonjakan 50 TPS di masa tenggat KRS tanpa membebani biaya *scaling* database secara permanen. Dampak ke `QA-02` bersifat positif karena `PaymentCallbackService` dapat segera mengembalikan respons `200 OK` ke *switching* QRIS/bank setelah event masuk antrean, mengurangi risiko *retry* berulang dari penyedia pembayaran.]
 
 ## Langkah 5. Instansiasi Elemen, Tanggung Jawab, dan Antarmuka
 | Elemen | Tanggung Jawab | Antarmuka / Kontrak |
