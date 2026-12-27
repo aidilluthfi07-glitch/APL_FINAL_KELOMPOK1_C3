@@ -42,7 +42,7 @@
 ## Langkah 7. Analisis & Tinjauan
 | Driver | Status | Bukti / Alasan | Risiko / Tindak Lanjut |
 |--------|--------|----------------|------------------------|
-| [ID] | Belum / Sebagian / Selesai | [Bukti] | [Tindak lanjut] |
+| QA-03 | Sebagian | Desain antrean asinkron (`ADR-002`) sudah menangani pemisahan beban antara *webhook* dan database; belum dilakukan *load testing* aktual. | Lakukan uji beban (*stress test* dengan k6 / JMeter) pada skenario 50 TPS dan verifikasi latensi *eventual consistency*. |
 
 **Kesimpulan iterasi & driver/elemen untuk iterasi berikutnya:**
 [Tuliskan ringkasan.]
