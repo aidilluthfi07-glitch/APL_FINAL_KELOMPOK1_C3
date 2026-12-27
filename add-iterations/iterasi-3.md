@@ -27,7 +27,9 @@
 ## Langkah 5. Instansiasi Elemen, Tanggung Jawab, dan Antarmuka
 | Elemen | Tanggung Jawab | Antarmuka / Kontrak |
 |--------|----------------|---------------------|
-| `PaymentCallbackService | [Tugas utama] | [Kontrak] |
+| PaymentCallbackService | Setelah verifikasi & normalisasi, mempublikasikan `PaymentSuccessEvent` ke antrean alih-alih menulis langsung ke DB tagihan. | publishEvent(PaymentSuccessEvent) |
+| Message Broker` (`PaymentQueue` & `DLQ`) |  Menampung lonjakan *event* secara persisten, mendistribusikan ke *consumer*, dan menampung pesan gagal di *Dead Letter Queue* (`DLQ`). |
+| PaymentEventConsumer | Mengonsumsi *event* dengan *rate* terkendali, memastikan sifat *idempotent*, dan memperbarui status tagihan serta notifikasi mahasiswa. | consume(PaymentSuccessEvent)`, `handleRetry() |
 
 ## Langkah 6. Sketsa View & Keputusan Desain
 - **File sketsa:** [Tautan ke `diagrams/export/...`]
