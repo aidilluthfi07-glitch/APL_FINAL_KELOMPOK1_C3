@@ -13,6 +13,7 @@
 |--------|-------------------------------|
 | PaymentCallbackService | ada Iterasi 2 sudah dapat memvalidasi dan menormalisasi *webhook* menjadi `PaymentSuccessEvent`, namun pemrosesan lanjutan ke database masih berpotensi *blocking* / sinkron saat lonjakan 50 TPS. |
 | `BillingService` / Database Tagihan |
+| *Message Broker* (Elemen Baru) |
 
 ## Langkah 4. Konsep Desain & Alternatif (>= 2 per Driver)
 | Driver | Alternatif | Kelebihan | Kekurangan | Pilihan |
