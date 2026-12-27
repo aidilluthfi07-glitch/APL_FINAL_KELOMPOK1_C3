@@ -38,10 +38,10 @@
 | T26 | Evaluasi ATAM dan ADR | A1 | Selesai | `adr/ADR-001-*.md`, `adr/ADR-002-*.md`, `evaluasi/README.md` | Salin ke BAB V laporan PDF saat finalisasi (`T30`) |
 | T27 | Matriks pelacakan driver | A1 | Selesai | `evaluasi/matriks-pelacakan.md` | Verifikasi ulang nomor gambar setelah seluruh diagram `T20`–`T24` diekspor |
 | T28 | Pengujian aktual skenario QA | A3 | Selesai | `evaluasi/skenario-qa/mock_api.py`, `evaluasi/skenario-qa/load-test.js`, `evaluasi/skenario-qa/README.md`, `evaluasi/skenario-qa/hasil-qa03.txt`, `evaluasi/skenario-qa/statistik-mock-api.txt` | Uji beban `QA-03` simulasi lokal `k6` (50 TPS, 60 dtk, 3.000 req, P95 `6,33 ms`, HTTP gagal `0%`, *message loss* `0`, duplikat `0`); dicatat tegas bukan uji produksi |
-| T29 | Repository dan bukti kontribusi | A1 | Tunda | Progres A1, A3, A4, A5 masuk | Tunggu unggahan `T20`–`T24` selesai, cek riwayat commit GitHub (A2 tidak aktif), lalu buat `FinalProject_C3_Kelompok1.txt` untuk LMS Kalam |
-| T30 | Kesimpulan, referensi, finalisasi | A1 | Tunda | - | Finalisasi PDF maks 30 hal BAB I–VI, logo UMI resmi, perbaiki typo sampul UTS, tanpa placeholder, min 5 referensi IEEE |
+| T29 | Repository dan bukti kontribusi | A1 | Selesai | Commit A1, A3, A4, A5 + `FinalProject_C3_Kelompok1.txt` | Link LMS Kalam & bukti kontribusi GitHub lengkap (A2 tidak aktif) |
+| T30 | Kesimpulan, referensi, finalisasi | A1 | Selesai | `docs/laporan/FinalProject_C3_Kelompok1_PembayaranUMI.pdf` | Laporan PDF final dengan logo UMI, SVG, & daftar pustaka IEEE |
 
 ## Rekap Status Pekerjaan
 | Selesai | Tunda | Gagal | Total Item |
 |---------|-------|-------|------------|
-| 28 | 2 | 0 | 30 |
+| 30 | 0 | 0 | 30 |
