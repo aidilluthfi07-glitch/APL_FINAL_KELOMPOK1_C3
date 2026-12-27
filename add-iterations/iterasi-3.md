@@ -18,8 +18,8 @@
 ## Langkah 4. Konsep Desain & Alternatif (>= 2 per Driver)
 | Driver | Alternatif | Kelebihan | Kekurangan | Pilihan |
 |--------|------------|-----------|------------|---------|
-| QA-03 | Opsi A: Vertical Scaling Database & Pemrosesan Sinkron | [+] | [-] | Dipilih / Tidak |
-| QA-03 | Opsi B: Introduce Concurrency / Async Queue (`Message Broker` + `PaymentEventConsumer`) | [+] | [-] | Dipilih / Tidak |
+| QA-03 | Opsi A: Vertical Scaling Database & Pemrosesan Sinkron | Arsitektur lebih sederhana tanpa komponen baru (*message broker*); perubahan kode minimal. | Biaya infrastruktur tinggi; tetap berisiko *connection pool exhaustion*, *row locking*, dan *timeout* saat *spike* 50 TPS. | Tidak |
+| QA-03 | Opsi B: Introduce Concurrency / Async Queue (`Message Broker` + `PaymentEventConsumer`) | Meratakan beban *write* ke database (*load leveling*), waktu respons *webhook* ke bank cepat (`< 200 ms`), dan lebih tahan terhadap lonjakan trafik. | Menambah kompleksitas operasional (pemantauan antrean, *retry*, dan *Dead Letter Queue*) serta konsistensi menjadi *eventual consistency*. | Dipilih |
 
 **Rasional pilihan, asumsi, dan dampak ke driver lain:**
 [Tuliskan alasan.]
