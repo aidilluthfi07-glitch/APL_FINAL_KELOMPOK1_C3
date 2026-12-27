@@ -1,0 +1,89 @@
+@startuml
+title Gambar 4.11 Gaya Arsitektur Terpilih — Sistem Pembayaran UMI\n(Hibrida: Service-Oriented / Modular Layanan + Event-Driven Asinkron)
+
+top to bottom direction
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName Calibri
+skinparam defaultFontSize 12
+skinparam ArrowThickness 1.4
+skinparam packageStyle rectangle
+
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #2C3E50
+}
+
+actor "Mahasiswa\n(Klien Web/Mobile)" as mhs
+
+package "Gaya 1: Service-Oriented / Modular Layanan (Jalur Sinkron)" as sync_layer #EEF5FF {
+  rectangle "BillingInfoService\n[Layanan Tagihan]\n• getActiveBill(nim)\n• updateBillStatus(billId, \"Lunas\")" as billing #FFFFFF
+  rectangle "PaymentGatewayService\n[Layanan Pembayaran]\n• createPaymentInstrument(billId, channel)" as gateway #FFFFFF
+
+  package "Lapisan Intermediary / Adapter (ADR-001)" as adapter_layer #FFF7E6 {
+    rectangle "QRIS / SNAP BI Adapter\n• generateDynamicQR(billId, amount)\n[Utama: Biaya Admin Rp0]" as qris_adapter #FFFFFF
+    rectangle "Virtual Account Multi-Bank Adapter\n• generateVA(billId, bankCode, amount)\n[Fallback / Kompatibilitas — CON-02]" as va_adapter #FFFFFF
+  }
+}
+
+package "Gaya 2: Event-Driven / Asinkron (Decoupling Beban Puncak — ADR-002)" as async_layer #EEFBF3 {
+  rectangle "PaymentCallbackService\n[Penerima Webhook]\n• handleCallback(payload, signature)\n• verifySignature(RSA-SHA256)\n• normalizeToEvent()\n[Balas HTTP 200 OK < 1 dtk]" as callback #FFFFFF
+  queue "Message Broker / Queue\nTopic/Queue: payment.success\n[Buffer 50 TPS, Message Loss 0%]" as broker #DDF5E6
+  rectangle "PaymentHistoryService\n[Idempotent Consumer — CRN-01]\n• unique transaction_id\n• recordPaidAndUnlockKRS(event)" as history #FFFFFF
+}
+
+database "Database Akademik &\nBilling UMI" as db #F4F6F7
+
+cloud "Jaringan QRIS Nasional /\nSNAP BI (OAuth 2.0, RSA-SHA256)" as ext_qris #F9F9F9
+cloud "Mitra Perbankan /\nPayment Aggregator" as ext_bank #F9F9F9
+
+' --- Alur Sinkron (Request-Response) ---
+mhs -[#1F5AA6]-> billing : 1. Request tagihan aktif\n(UC-01, Sinkron)
+mhs -[#1F5AA6]-> gateway : 2. Request buat kode bayar\n(UC-02, Sinkron)
+
+gateway -[#B9770E]-> qris_adapter : delegasi kanal utama\n(QA-01, QA-02)
+gateway -[#B9770E,dashed]-> va_adapter : fallback jika QRIS gagal\n(R-1, CON-02)
+
+qris_adapter -[#1F5AA6]-> ext_qris : HTTPS + OAuth 2.0\n+ RSA-SHA256 (CON-01)
+va_adapter -[#1F5AA6,dashed]-> ext_bank : HTTPS (fallback VA)
+
+billing -[#566573]-> db : baca/perbarui\nstatus tagihan
+
+' --- Alur Webhook Masuk & Event-Driven Asinkron ---
+ext_qris -[#1F5AA6]-> callback : 3. Webhook pelunasan\n(UC-03, HTTPS + RSA-SHA256)
+ext_bank -[#1F5AA6,dashed]-> callback : Webhook pelunasan VA\n(fallback)
+
+callback -[#1E8449,bold]-> broker : 4. Publish PaymentSuccessEvent\n(Asinkron — ADR-002)
+broker -[#1E8449,bold]-> history : 5. Consume event\n(Retry-safe, ≤ 5 dtk P95 — QA-03)
+
+history -[#566573]-> db : 6. Catat riwayat & buka KRS\n(UC-04, idempotent)
+history -[#1F5AA6]-> billing : updateBillStatus(billId, \"Lunas\")
+
+note right of sync_layer
+  **Kontribusi Gaya Service-Oriented:**
+  • Isolasi tanggung jawab antar-layanan
+  • Perubahan kanal bayar tidak menyentuh
+    BillingInfoService & PaymentHistoryService (QA-01)
+  • Standarisasi lintas bank via SNAP BI (QA-02)
+end note
+
+note right of async_layer
+  **Kontribusi Gaya Event-Driven:**
+  • Melepas ikatan (decoupling) webhook
+    dari proses pencatatan & buka KRS
+  • Menahan lonjakan 50 TPS tanpa
+    message loss (QA-03)
+  • Idempotency via transaction_id unik (CRN-01, R-2)
+end note
+
+legend bottom left
+  |= Simbol / Warna |= Arti (Non-UML — Legenda Gaya Arsitektur) |
+  | Biru tua (#EEF5FF) | Area gaya **Service-Oriented / Modular Layanan** (sinkron) |
+  | Kuning lembut (#FFF7E6) | Lapisan **Adapter / Intermediary** (**ADR-001**, QA-01, QA-02) |
+  | Hijau lembut (#EEFBF3) | Area gaya **Event-Driven / Asinkron** (**ADR-002**, QA-03) |
+  | Garis solid biru | Komunikasi sinkron (*request–response*) |
+  | Garis tebal hijau | Aliran *event* asinkron (*publish–subscribe*) |
+  | Garis putus-putus | Jalur *fallback* / kompatibilitas Virtual Account (CON-02, R-1) |
+  | **Catatan Batas** | Diagram ini menjelaskan **gaya arsitektur**, bukan topologi deployment (lihat Gambar 4.10) atau blueprint detail (lihat Gambar 4.2). |
+endlegend
+@enduml
