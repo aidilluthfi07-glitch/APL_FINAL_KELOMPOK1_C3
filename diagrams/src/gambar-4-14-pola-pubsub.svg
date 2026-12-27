@@ -1,0 +1,122 @@
+@startuml
+title Gambar 4.14 Class Diagram Pola Desain 2: Observer / Publish–Subscribe Pattern\n(Notifikasi Pelunasan Asinkron melalui Message Broker — ADR-002)
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam defaultFontName Calibri
+skinparam defaultFontSize 11
+skinparam ArrowThickness 1.3
+skinparam packageStyle rectangle
+
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #2C3E50
+  HeaderBackgroundColor #EEFBF3
+}
+
+skinparam interface {
+  BackgroundColor #FFFDF7
+  BorderColor #1E8449
+}
+
+' =========================
+' PUBLISHER
+' =========================
+class PaymentCallbackService <<Publisher>> {
+  - publisher : EventPublisher
+  - topicName : String = "payment.success"
+  + handleCallback(payload : JSON, signature : String) : HttpResponse
+  + verifySignature(payload : JSON, signature : String) : Boolean
+  + normalizeToEvent(payload : JSON) : PaymentSuccessEvent
+}
+
+interface EventPublisher {
+  + publish(topic : String, event : PaymentSuccessEvent) : void
+}
+
+' =========================
+' EVENT DTO
+' =========================
+class PaymentSuccessEvent <<Event DTO>> {
+  - eventId : String
+  - transactionId : String {unique}
+  - billId : String
+  - channel : String
+  - amount : Decimal
+  - paidAt : DateTime
+}
+
+' =========================
+' BROKER / CHANNEL
+' =========================
+class MessageBrokerQueue <<Broker / Subject>> {
+  - topicName : String = "payment.success"
+  - subscribers : List<PaymentEventSubscriber>
+  + publish(topic : String, event : PaymentSuccessEvent) : void
+  + subscribe(topic : String, subscriber : PaymentEventSubscriber) : void
+  + dispatch(event : PaymentSuccessEvent) : void
+  + ack(eventId : String) : void
+  + retry(eventId : String, attempt : int) : void
+}
+
+' =========================
+' SUBSCRIBER
+' =========================
+interface PaymentEventSubscriber <<Observer>> {
+  + onPaymentSuccess(event : PaymentSuccessEvent) : void
+}
+
+class PaymentHistoryService <<Concrete Subscriber>> {
+  - billingService : BillingInfoService
+  + onPaymentSuccess(event : PaymentSuccessEvent) : void
+  + recordPaidAndUnlockKRS(event : PaymentSuccessEvent) : void
+}
+
+class BillingInfoService {
+  + getActiveBill(nim : String) : Bill
+  + updateBillStatus(billId : String, status : String) : void
+}
+
+' =========================
+' RELASI UML 2.5.1
+' =========================
+PaymentCallbackService --> "1" EventPublisher : publishes via
+PaymentCallbackService ..> PaymentSuccessEvent : creates
+
+MessageBrokerQueue ..|> EventPublisher
+MessageBrokerQueue o--> "1..*" PaymentEventSubscriber : notifies (async)
+MessageBrokerQueue ..> PaymentSuccessEvent : buffers & delivers
+
+PaymentHistoryService ..|> PaymentEventSubscriber
+PaymentHistoryService ..> PaymentSuccessEvent : consumes
+PaymentHistoryService --> "1" BillingInfoService : updates status
+
+' =========================
+' CATATAN TRACEABILITY
+' =========================
+note top of PaymentCallbackService
+  **UC-03 (Respon Cepat):**
+  Setelah `verifySignature(RSA-SHA256)` valid dan
+  event dipublikasikan ke broker, layanan langsung
+  membalas **HTTP 200 OK < 1 dtk** tanpa menunggu
+  proses buka KRS selesai (**TP-1**).
+end note
+
+note right of MessageBrokerQueue
+  **ADR-002 & QA-03:**
+  Menampung lonjakan hingga **50 TPS**
+  (RabbitMQ / Kafka, topik `payment.success`),
+  **message loss 0%**, dengan mekanisme
+  `ack()` dan `retry()` saat consumer sibuk.
+end note
+
+note bottom of PaymentHistoryService
+  **UC-04 (Asinkron):**
+  Terlepas (*decoupled*) dari `PaymentCallbackService`.
+  Menyelesaikan pencatatan & buka KRS dalam **≤ 5 dtk P95**
+  (**QA-03**). Perlindungan duplikasi webhook (`CRN-01`, `R-2`)
+  dirinci di **Gambar 4.15 (T24 — Idempotent Receiver)**.
+end note
+
+@enduml
