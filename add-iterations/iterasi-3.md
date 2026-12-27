@@ -27,7 +27,7 @@
 ## Langkah 5. Instansiasi Elemen, Tanggung Jawab, dan Antarmuka
 | Elemen | Tanggung Jawab | Antarmuka / Kontrak |
 |--------|----------------|---------------------|
-| [Elemen] | [Tugas utama] | [Kontrak] |
+| `PaymentCallbackService | [Tugas utama] | [Kontrak] |
 
 ## Langkah 6. Sketsa View & Keputusan Desain
 - **File sketsa:** [Tautan ke `diagrams/export/...`]
