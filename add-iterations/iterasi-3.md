@@ -28,7 +28,7 @@
 | Elemen | Tanggung Jawab | Antarmuka / Kontrak |
 |--------|----------------|---------------------|
 | PaymentCallbackService | Setelah verifikasi & normalisasi, mempublikasikan `PaymentSuccessEvent` ke antrean alih-alih menulis langsung ke DB tagihan. | publishEvent(PaymentSuccessEvent) |
-| Message Broker` (`PaymentQueue` & `DLQ`) |  Menampung lonjakan *event* secara persisten, mendistribusikan ke *consumer*, dan menampung pesan gagal di *Dead Letter Queue* (`DLQ`). |
+| Message Broker` (`PaymentQueue` & `DLQ`) |  Menampung lonjakan *event* secara persisten, mendistribusikan ke *consumer*, dan menampung pesan gagal di *Dead Letter Queue* (`DLQ`). | enqueue(topic, payload)`, `dequeue(topic) |
 | PaymentEventConsumer | Mengonsumsi *event* dengan *rate* terkendali, memastikan sifat *idempotent*, dan memperbarui status tagihan serta notifikasi mahasiswa. | consume(PaymentSuccessEvent)`, `handleRetry() |
 
 ## Langkah 6. Sketsa View & Keputusan Desain
