@@ -1,0 +1,128 @@
+@startuml
+title Gambar 4.15 Class Diagram Pola Desain 3: Idempotent Receiver Pattern\n(Pencegahan Proses Ganda via transaction_id Unik — CRN-01 & R-2)
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam defaultFontName Calibri
+skinparam defaultFontSize 11
+skinparam ArrowThickness 1.3
+skinparam packageStyle rectangle
+
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #2C3E50
+  HeaderBackgroundColor #F5EEF8
+}
+
+skinparam interface {
+  BackgroundColor #FFFDF7
+  BorderColor #7D3C98
+}
+
+' =========================
+' SUBSCRIBER / RECEIVER
+' =========================
+interface PaymentEventSubscriber {
+  + onPaymentSuccess(event : PaymentSuccessEvent) : void
+}
+
+class PaymentHistoryService <<Idempotent Receiver>> {
+  - idempotencyStore : ProcessedTransactionRepository
+  - billingService : BillingInfoService
+  - auditLogger : AuditLogger
+  + onPaymentSuccess(event : PaymentSuccessEvent) : void
+  + recordPaidAndUnlockKRS(event : PaymentSuccessEvent) : void
+  - handleDuplicate(transactionId : String) : void
+}
+
+class PaymentSuccessEvent <<Event DTO>> {
+  - eventId : String
+  - transactionId : String {unique}
+  - billId : String
+  - channel : String
+  - amount : Decimal
+  - paidAt : DateTime
+}
+
+' =========================
+' IDEMPOTENCY STORE
+' =========================
+interface ProcessedTransactionRepository <<Store Port>> {
+  + existsByTransactionId(transactionId : String) : Boolean
+  + trySave(record : ProcessedTransaction) : Boolean
+}
+
+class DbProcessedTransactionRepository <<Concrete Store>> {
+  - dbName : String = "db_akademik_billing"
+  + existsByTransactionId(transactionId : String) : Boolean
+  + trySave(record : ProcessedTransaction) : Boolean
+}
+
+class ProcessedTransaction <<Entity>> {
+  - transactionId : String {unique, PK}
+  - eventId : String
+  - billId : String
+  - status : ProcessingStatus
+  - processedAt : DateTime
+}
+
+enum ProcessingStatus {
+  PROCESSED
+  DUPLICATE_IGNORED
+}
+
+' =========================
+' KOLABORATOR PENDUKUNG
+' =========================
+class BillingInfoService {
+  + updateBillStatus(billId : String, status : String) : void
+}
+
+class AuditLogger <<CRN-02>> {
+  + logProcessed(transactionId : String, billId : String) : void
+  + logDuplicateIgnored(transactionId : String, reason : String) : void
+}
+
+' =========================
+' RELASI UML 2.5.1
+' =========================
+PaymentHistoryService ..|> PaymentEventSubscriber
+PaymentHistoryService ..> PaymentSuccessEvent : validates key
+PaymentHistoryService --> "1" ProcessedTransactionRepository : checks & records
+PaymentHistoryService --> "1" BillingInfoService : executes once
+PaymentHistoryService --> "1" AuditLogger : logs outcome
+
+DbProcessedTransactionRepository ..|> ProcessedTransactionRepository
+DbProcessedTransactionRepository ..> ProcessedTransaction : persists (UNIQUE constraint)
+
+ProcessedTransaction --> "1" ProcessingStatus
+
+' =========================
+' CATATAN TRACEABILITY
+' =========================
+note top of PaymentHistoryService
+  **Alur Idempotent (CRN-01, R-2):**
+  1. Terima `PaymentSuccessEvent` dari broker (**Gambar 4.14**).
+  2. Panggil `idempotencyStore.trySave(record)` secara atomik.
+  3. Jika **berhasil** (unik): jalankan `recordPaidAndUnlockKRS()`,
+     panggil `updateBillStatus(billId, "Lunas")`, lalu catat log.
+  4. Jika **duplikat** (`transaction_id` sudah ada): panggil
+     `handleDuplicate()`, abaikan mutasi ganda, catat audit log,
+     dan tetap kirim `ack()` ke broker agar tidak retry terus.
+end note
+
+note bottom of DbProcessedTransactionRepository
+  **Integritas Konkurensi (QA-03 — 50 TPS):**
+  Constraint `UNIQUE(transaction_id)` di
+  **Database Akademik & Billing UMI** mencegah
+  *race condition* jika dua pesan duplikat
+  diproses bersamaan oleh worker paralel.
+end note
+
+note right of AuditLogger
+  Mendukung **CRN-02** (audit logging
+  & pemantauan anomali duplikasi webhook).
+end note
+
+@enduml
