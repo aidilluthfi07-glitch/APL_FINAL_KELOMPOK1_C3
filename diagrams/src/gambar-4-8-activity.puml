@@ -1,62 +1,65 @@
-
 @startuml
-title Activity Diagram - Pembayaran QRIS Bebas Biaya
+title Gambar 4.8 Activity Diagram — Alur Pembayaran QRIS Bebas Biaya (UC-02–UC-04)
+skinparam defaultFontName Calibri
+skinparam defaultFontSize 10
+skinparam shadowing false
 
 |Mahasiswa|
 start
-:Login ke Sistem UMI;
-:Melihat informasi tagihan;
+:Melihat tagihan aktif;
 :Memilih metode pembayaran QRIS;
 
 |Sistem UMI|
-:Memeriksa data tagihan;
-if (Tagihan tersedia?) then (Ya)
-  :Membuat permintaan kode QRIS;
-else (Tidak)
-  :Menampilkan informasi tagihan tidak tersedia;
+:BillingInfoService memeriksa data tagihan;
+if (Tagihan tersedia?) then ([Ya])
+  :PaymentGatewayService memanggil\nQRIS / SNAP BI Adapter;
+else ([Tidak])
+  :Tampilkan pesan tagihan tidak tersedia;
   |Mahasiswa|
   :Melihat informasi kesalahan;
   stop
 endif
 
-|Bank/QRIS|
-:Menerima permintaan pembayaran;
-:Membuat kode QRIS;
-:Mengirim kode QRIS;
+|Jaringan QRIS Nasional / SNAP BI|
+:Menerima permintaan SNAP BI (OAuth 2.0);
+:Membuat kode QRIS dinamis;
+:Mengirim kode QRIS dinamis;
 
 |Sistem UMI|
-:Menerima dan menampilkan kode QRIS;
+:Menampilkan kode QRIS (biaya admin Rp0);
 
 |Mahasiswa|
-:Memindai kode QRIS;
-:Melakukan pembayaran;
+:Memindai kode QRIS & membayar\ndari bank mana pun / e-wallet;
 
-|Bank/QRIS|
+|Jaringan QRIS Nasional / SNAP BI|
 :Memproses pembayaran;
-if (Pembayaran berhasil?) then (Ya)
-  :Mengirim notifikasi pembayaran (Webhook);
-else (Tidak)
+if (Pembayaran berhasil?) then ([Ya])
+  :Mengirim webhook pelunasan (RSA-SHA256);
+else ([Tidak])
   :Mengirim status pembayaran gagal;
 endif
 
 |Sistem UMI|
-if (Notifikasi valid dan pembayaran berhasil?) then (Ya)
-  :Memvalidasi notifikasi;
-  :Mencatat transaksi pembayaran;
-  :Memperbarui status tagihan menjadi Lunas;
-  :Meminta pembukaan akses KRS;
-
+if (Notifikasi valid & berhasil?) then ([Ya])
+  :PaymentCallbackService memverifikasi RSA-SHA256\n& menormalisasi PaymentSuccessEvent;
+  :Mempublikasikan event ke Message Broker / Queue\ndan membalas HTTP 200 OK (< 1 detik);
+  fork
+    :PaymentHistoryService cek transaction_id unik;
+    if (Transaksi baru?) then ([Ya])
+      :Simpan riwayat & buka akses KRS;
+    else ([Duplikat / retry])
+      :Abaikan pencatatan ganda (R-2);
+    endif
+  fork again
+    :BillingInfoService memperbarui\nstatus tagihan menjadi "Lunas";
+  end fork
   |Mahasiswa|
-  :Melihat konfirmasi pembayaran berhasil;
-  :Mengakses KRS;
+  :Melihat status "Lunas" & akses KRS terbuka;
   stop
-else (Tidak)
-  :Mempertahankan status tagihan belum Lunas;
-  :Menampilkan informasi pembayaran gagal;
-
+else ([Tidak])
+  :Pertahankan status belum "Lunas";
   |Mahasiswa|
   :Melihat informasi pembayaran gagal;
   stop
 endif
-
 @enduml
