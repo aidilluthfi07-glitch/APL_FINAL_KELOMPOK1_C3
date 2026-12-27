@@ -1,21 +1,28 @@
 @startuml
-title State Machine Diagram - Status Pembayaran dan Akses KRS
+title Gambar 4.9 State Machine Diagram — Objek: Tagihan / Transaksi Pembayaran (UC-04)
+skinparam defaultFontName Calibri
+skinparam defaultFontSize 10
+skinparam shadowing false
 
 [*] --> Tagihan_Dibuat
 
-Tagihan_Dibuat --> Menunggu_Pembayaran : Tagihan diterbitkan
+Tagihan_Dibuat --> Menunggu_Pembayaran : terbitkanTagihan / tampilkan via BillingInfoService
 
-Menunggu_Pembayaran --> Menunggu_Verifikasi : Mahasiswa membayar QRIS
+Menunggu_Pembayaran --> Menunggu_Verifikasi : pilihQRIS [tagihanAktif] / generateDynamicQR()
+Menunggu_Pembayaran --> Kedaluwarsa : batasWaktuHabis [belumDibayar] / nonaktifkanKodeQR
+Kedaluwarsa --> Menunggu_Pembayaran : terbitkanUlang / buatKodeBayarBaru
 
-Menunggu_Verifikasi --> Lunas : Pembayaran berhasil\nWebhook valid
-Menunggu_Verifikasi --> Menunggu_Pembayaran : Pembayaran gagal
+Menunggu_Verifikasi --> Lunas : webhookDiterima [signatureValid && status==SUCCESS && transactionIdUnik] / publish PaymentSuccessEvent & updateBillStatus("Lunas")
+Menunggu_Verifikasi --> Menunggu_Pembayaran : webhookDiterima [signatureInvalid || status==FAILED] / logGagal
 
-Menunggu_Pembayaran --> Kedaluwarsa : Batas waktu pembayaran habis
-
-Kedaluwarsa --> Menunggu_Pembayaran : Tagihan diterbitkan ulang
-
-Lunas --> KRS_Terbuka : Sistem membuka akses KRS
+Lunas --> Lunas : webhookUlang [transactionIdSudahAda] / abaikanDuplikat (R-2)
+Lunas --> KRS_Terbuka : eventDikonsumsi [<= 5 detik] / recordPaidAndUnlockKRS()
 
 KRS_Terbuka --> [*]
 
+note right of Lunas
+  Format transisi UML 2.5.1:
+  event [guard] / effect
+  Objek tunggal: Tagihan / Transaksi Pembayaran
+end note
 @enduml
