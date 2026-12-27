@@ -1,0 +1,18 @@
+HASIL STATISTIK MOCK API - T28
+
+Endpoint: http://127.0.0.1:8080/stats
+
+received: 3000
+unique: 3000
+duplicates: 0
+invalid: 0
+
+Keterangan:
+- Total transaksi diterima: 3000
+- Transaksi unik: 3000
+- Transaksi duplikat: 0
+- Transaksi tidak valid: 0
+
+Kesimpulan:
+Mock API berhasil menerima 3000 transaksi.
+Tidak ditemukan transaksi duplikat maupun transaksi tidak valid.
