@@ -1,47 +1,55 @@
-
 @startuml
-title Sequence Diagram - Pembayaran QRIS Bebas Biaya
-
+title Gambar 4.7 Sequence Diagram — Alur Transaksi QRIS Bebas Biaya (UC-01–UC-04, QA-02, QA-03)
 autonumber
+skinparam defaultFontName Calibri
+skinparam defaultFontSize 10
+skinparam shadowing false
 
 actor Mahasiswa
-participant "Sistem UMI" as UMI
-participant "Layanan Pembayaran" as Payment
-participant "Bank / QRIS" as QRIS
-participant "Layanan Tagihan" as Billing
-participant "Layanan Akademik (KRS)" as KRS
+participant "BillingInfoService" as Billing
+participant "PaymentGatewayService" as Gateway
+participant "QRIS / SNAP BI Adapter" as QRISAdapter
+participant "Jaringan QRIS Nasional\n/ SNAP BI" as QRISNet
+participant "PaymentCallbackService" as Callback
+queue "Message Broker\n/ Queue" as Broker
+participant "PaymentHistoryService" as History
 
-Mahasiswa -> UMI: Login ke sistem
-UMI --> Mahasiswa: Menampilkan halaman utama
+== UC-01: Lihat Tagihan Aktif ==
+Mahasiswa -> Billing : getActiveBill(nim)
+Billing --> Mahasiswa : Rincian nominal tagihan murni
 
-Mahasiswa -> UMI: Melihat tagihan pendidikan
-UMI -> Billing: Meminta informasi tagihan
-Billing --> UMI: Mengirim data tagihan
-UMI --> Mahasiswa: Menampilkan jumlah tagihan
+== UC-02: Buat Kode Bayar QRIS Dinamis ==
+Mahasiswa -> Gateway : createPaymentInstrument(billId, "QRIS")
+Gateway -> QRISAdapter : generateDynamicQR(billId, amount)
+QRISAdapter -> QRISNet : Request QRIS Dinamis (SNAP BI / OAuth 2.0)
+QRISNet --> QRISAdapter : Payload kode QRIS dinamis
+QRISAdapter --> Gateway : Kode QRIS dinamis
+Gateway --> Mahasiswa : Tampilkan kode QRIS (biaya admin Rp0)
 
-Mahasiswa -> UMI: Memilih pembayaran QRIS
-UMI -> Payment: Membuat transaksi QRIS
-Payment -> QRIS: Meminta kode QRIS
-QRIS --> Payment: Mengirim kode QRIS
-Payment --> UMI: Mengirim kode QRIS
-UMI --> Mahasiswa: Menampilkan kode QRIS
+== UC-03: Pembayaran & Webhook Asinkron (ADR-001 & ADR-002) ==
+Mahasiswa -> QRISNet : Pindai & bayar via mobile banking / e-wallet
+QRISNet -> Callback : handleCallback(payload, signature)
+Callback -> Callback : verifySignature(RSA-SHA256)
 
-Mahasiswa -> QRIS: Memindai dan membayar QRIS
-QRIS -> Payment: Mengirim notifikasi pembayaran (Webhook)
+alt [signatureValid && status == SUCCESS]
+  Callback -> Callback : normalizeToEvent() -> PaymentSuccessEvent
+  Callback -> Broker : publish(PaymentSuccessEvent)
+  Callback --> QRISNet : HTTP 200 OK (< 1 detik)
 
-Payment -> Payment: Memvalidasi notifikasi
-
-alt Pembayaran berhasil dan valid
-    Payment -> Billing: Memperbarui status tagihan
-    Billing --> Payment: Status tagihan Lunas
-    Payment -> KRS: Meminta pembukaan akses KRS
-    KRS --> Payment: Akses KRS dibuka
-    Payment --> UMI: Mengirim konfirmasi pembayaran
-    UMI --> Mahasiswa: Menampilkan pembayaran berhasil
-    UMI --> Mahasiswa: Menampilkan akses KRS terbuka
-else Pembayaran gagal atau tidak valid
-    Payment --> UMI: Mengirim status gagal
-    UMI --> Mahasiswa: Menampilkan pembayaran belum berhasil
+  == UC-04: Konsumsi Asinkron <= 5 detik (P95) ==
+  par Konsumsi oleh PaymentHistoryService
+    Broker -> History : consume(PaymentSuccessEvent)
+    History -> History : cek unik transaction_id (idempotent)
+    alt [transaction_id belum tercatat]
+      History -> History : recordPaidAndUnlockKRS(event)
+    else [duplikat / retry bank (R-2)]
+      History -> History : Abaikan pencatatan ganda
+    end
+  else Konsumsi oleh BillingInfoService
+    Broker -> Billing : consume(PaymentSuccessEvent)
+    Billing -> Billing : updateBillStatus(billId, "Lunas")
+  end
+else [signatureInvalid || status == FAILED]
+  Callback --> QRISNet : HTTP 400 / 401 (ditolak / gagal)
 end
-
 @enduml
