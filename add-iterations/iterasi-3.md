@@ -18,8 +18,8 @@
 ## Langkah 4. Konsep Desain & Alternatif (>= 2 per Driver)
 | Driver | Alternatif | Kelebihan | Kekurangan | Pilihan |
 |--------|------------|-----------|------------|---------|
-| 1 | Opsi A: Vertical Scaling | [+] | [-] | Dipilih / Tidak |
-| 2 | Opsi B: Introduce Concurrency / Async Queue | [+] | [-] | Dipilih / Tidak |
+| QA-03 | Opsi A: Vertical Scaling | [+] | [-] | Dipilih / Tidak |
+| QA-03 | Opsi B: Introduce Concurrency / Async Queue | [+] | [-] | Dipilih / Tidak |
 
 **Rasional pilihan, asumsi, dan dampak ke driver lain:**
 [Tuliskan alasan.]
