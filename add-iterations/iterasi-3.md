@@ -36,7 +36,8 @@
 
 | Keputusan / Lokasi | Driver | Rasional / Asumsi | ID ADR |
 |--------------------|--------|-------------------|--------|
-| [Keputusan] | [ID] | [Alasan] | [ADR-XXX] |
+| Adopsi *Message Broker* & `PaymentEventConsumer` untuk pemrosesan asinkron | QA-03 | Meratakan beban *write* database saat lonjakan 50 TPS pada tenggat KRS | ADR-002 |
+| Penerapan *idempotency key* & `DLQ` pada *consumer | QA-03`, `QA-02 | Mencegah duplikasi pelunasan akibat *retry* dan menjamin tidak ada transaksi hilang | ADR-002 |
 
 ## Langkah 7. Analisis & Tinjauan
 | Driver | Status | Bukti / Alasan | Risiko / Tindak Lanjut |
