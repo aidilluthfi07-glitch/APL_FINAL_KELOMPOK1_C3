@@ -1,11 +1,11 @@
 # Iterasi ADD 3.0 — Iterasi 3
 
-- **Tanggal:** [YYYY-MM-DD]
-- **PIC:** [Kode/Nama Anggota]
+- **Tanggal:** [2026-12-27]
+- **PIC:** [13020220017/Muhammad Zulfikri Renhoran]
 - **Rujukan hasil sebelumnya:** Iterasi 2 (`iterasi-2.md`)
 
 ## Langkah 2. Tujuan Iterasi & Driver Terpilih
-- **Tujuan iterasi:** [Tujuan spesifik]
+- **Tujuan iterasi:** []
 - **ID driver & alasan pemilihan:** [ID driver]
 
 ## Langkah 3. Elemen yang Disempurnakan
