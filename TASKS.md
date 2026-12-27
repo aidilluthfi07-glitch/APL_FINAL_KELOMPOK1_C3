@@ -19,7 +19,7 @@
 | T07 | Iterasi ADD 1 (`QA-01`, `CON-02`) | A1 | Selesai | `add-iterations/iterasi-1.md` | Dekomposisi 4 komponen inti & pola *Adapter* (`ADR-001`) |
 | T08 | Iterasi ADD 2 (`QA-02`, `CON-01`) | A1 | Selesai | `add-iterations/iterasi-2.md` | Interoperabilitas QRIS/SNAP BI & *fallback* VA (`ADR-001`) |
 | T09 | Iterasi ADD 3 (`QA-03`, `CRN-01`, `CRN-02`) | A5 | tunda | - | Lengkapi `add-iterations/iterasi-3.md` Langkah 2–7 |
-| T10 | Diagram konteks | A4 | selesai | diagram/src/gambar-4-1-konteks.drawio, diagram/export/01-uml-4plus1/gambar-4-1-konteks.svg | Buat sumber `.drawio`/`.puml` dan ekspor `.svg`/`.png` (beri legenda) |
+| T10 | Diagram konteks | A4 | Selesai | diagram/src/gambar-4-1-konteks.drawio, diagram/export/01-uml-4plus1/gambar-4-1-konteks.svg | Buat sumber `.drawio`/`.puml` dan ekspor `.svg`/`.png` (beri legenda) |
 | T11 | Use case diagram | A4 | Tunda | - | Buat sesuai `UC-01`–`UC-04` & notasi UML 2.5.1 |
 | T12 | Class diagram | A4 | Tunda | - | Pastikan nama kelas/operasi konsisten dengan Sequence (`T13`) |
 | T13 | Sequence diagram | A3 | Selesai | `diagrams/src/gambar-4-7-sequence.puml`, `diagrams/export/01-uml-4plus1/gambar-4-7-sequence.svg` | Alur QRIS bebas biaya selaras dengan 4 komponen inti, `ADR-001`, `ADR-002` (`Message Broker / Queue`), dan `idempotency` |
@@ -28,7 +28,7 @@
 | T16 | Component diagram | A4 | Tunda | - | Tampilkan 4 komponen inti + provided/required interface |
 | T17 | Package diagram | A4 | Tunda | - | Pisahkan paket dari node deployment |
 | T18 | Deployment diagram | A4 | Tunda | - | Tambahkan node server, Message Broker, DB, & protokol |
-| T19 | Blueprint arsitektur | A4 | Tunda | - | Gambarkan menyeluruh + legenda (non-UML baku) |
+| T19 | Blueprint arsitektur | A4 | Selesai | diagram/src/gambar-4-2-arsitektur.drawio, diagram/export/01-uml-4plus1/gambar-4-2-arsitektur.svg | Gambarkan menyeluruh + legenda (non-UML baku) |
 | T20 | Gaya arsitektur terpilih | A5 | Tunda | - | Buat diagram gaya terpisah dari blueprint & deployment |
 | T21 | Pola arsitektur terpilih | A5 | Tunda | - | Buat diagram Microkernel/Adapter & Event-Driven terpisah |
 | T22 | Pola desain 1: Adapter Pattern | A5 | Tunda | - | Buat class diagram pola Adapter (`QRIS/SNAP BI` & `VA`) |
