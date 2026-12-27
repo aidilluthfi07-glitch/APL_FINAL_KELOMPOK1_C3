@@ -18,8 +18,8 @@
 ## Langkah 4. Konsep Desain & Alternatif (>= 2 per Driver)
 | Driver | Alternatif | Kelebihan | Kekurangan | Pilihan |
 |--------|------------|-----------|------------|---------|
-| QA-03 | Opsi A: Vertical Scaling | [+] | [-] | Dipilih / Tidak |
-| QA-03 | Opsi B: Introduce Concurrency / Async Queue | [+] | [-] | Dipilih / Tidak |
+| QA-03 | Opsi A: Vertical Scaling Database & Pemrosesan Sinkron | [+] | [-] | Dipilih / Tidak |
+| QA-03 | Opsi B: Introduce Concurrency / Async Queue (`Message Broker` + `PaymentEventConsumer`) | [+] | [-] | Dipilih / Tidak |
 
 **Rasional pilihan, asumsi, dan dampak ke driver lain:**
 [Tuliskan alasan.]
